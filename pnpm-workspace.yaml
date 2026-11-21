@@ -1,0 +1,6 @@
+saveExact: true
+allowBuilds:
+  '@firebase/util': false
+  protobufjs: false
+  # Firestore emulator tests do not use superstatic's optional native matcher.
+  re2: false

@@ -1,0 +1,15 @@
+# Default gitleaks rules plus an allowlist for git-ignored, machine-local paths.
+# The working-tree scan must not report local credentials that never enter Git.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Git-ignored local files and build output"
+paths = [
+  '''(^|/)\.env\.local$''',
+  '''(^|/)node_modules/''',
+  '''^analysis/\.venv/''',
+  '''(^|/)dist/''',
+  '''(^|/)\.firebase/''',
+  '''(^|/)coverage/''',
+]

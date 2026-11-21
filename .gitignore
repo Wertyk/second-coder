@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.firebase/
+.firebaserc
+*.log
+test-results/
+playwright-report/
+coverage/
+.venv/
+__pycache__/
+.vite/
+.DS_Store
+dist-e2e/

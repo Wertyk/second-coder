@@ -1,0 +1,1320 @@
+{
+  "sources": {
+    "make_kappa_golden.py": "232e44cd3db38e2c489e8848c67ade62a8dcb40eb17675fd2772e27a86a26c84",
+    "pyproject.toml": "c85f77dc9b5c8586e6ea04e74edf2dbcdd02db13ed8d28d30f7de19ab206e74b",
+    ".python-version": "673e2ba07f95bfcfe0a543258b8e267954e403d1f466481c546f467f86b31d46",
+    "uv.lock": "cfd2b48b16def01821f3a80a4d39132538ebc521b93518057f0c5e15984c8957"
+  },
+  "cases": [
+    {
+      "name": "multiclass with invalid and OTHER",
+      "a": [
+        "A",
+        "B",
+        "C",
+        "__INVALID__",
+        "A",
+        "OTHER"
+      ],
+      "b": [
+        "A",
+        "B",
+        "A",
+        "C",
+        "B",
+        "OTHER"
+      ],
+      "n": 6,
+      "overall": {
+        "po": 0.5,
+        "pe": 0.2222222222222222,
+        "kappa": 0.3571428571428571,
+        "se": 0.2624453295839119,
+        "ciLow": -0.15724998884161023,
+        "ciHigh": 0.8715357031273244
+      },
+      "perCode": {
+        "A": {
+          "n": 6,
+          "posA": 2,
+          "posB": 2,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 0.6666666666666666,
+          "pe": 0.5555555555555556,
+          "kappa": 0.25,
+          "se": 0.43301270189221935,
+          "ciLow": -0.59870489570875,
+          "ciHigh": 1
+        },
+        "B": {
+          "n": 6,
+          "posA": 1,
+          "posB": 2,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 0.8333333333333334,
+          "pe": 0.6111111111111112,
+          "kappa": 0.5714285714285714,
+          "se": 0.39123039821797584,
+          "ciLow": -0.19538300907866124,
+          "ciHigh": 1
+        },
+        "C": {
+          "n": 6,
+          "posA": 1,
+          "posB": 1,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 0.6666666666666666,
+          "pe": 0.7222222222222222,
+          "kappa": -0.19999999999999996,
+          "se": 0.6928203230275509,
+          "ciLow": -1,
+          "ciHigh": 1
+        },
+        "OTHER": {
+          "n": 6,
+          "posA": 1,
+          "posB": 1,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 1.0,
+          "pe": 0.7222222222222222,
+          "kappa": 1.0,
+          "se": 0.0,
+          "ciLow": 1.0,
+          "ciHigh": 1
+        },
+        "__INVALID__": {
+          "n": 6,
+          "posA": 1,
+          "posB": 0,
+          "flags": [
+            "no_gold_instances",
+            "unstable"
+          ],
+          "flag": "no_gold_instances",
+          "po": 0.8333333333333334,
+          "pe": 0.8333333333333334,
+          "kappa": 0.0,
+          "se": 0.9128709291752769,
+          "ciLow": -1,
+          "ciHigh": 1
+        }
+      },
+      "macroKappa": null,
+      "confusion": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "perfect agreement and absent codes",
+      "a": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "b": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "n": 10,
+      "overall": {
+        "po": 1.0,
+        "pe": 0.5,
+        "kappa": 1.0,
+        "se": 0.0,
+        "ciLow": 1.0,
+        "ciHigh": 1
+      },
+      "perCode": {
+        "A": {
+          "n": 10,
+          "posA": 5,
+          "posB": 5,
+          "flags": [],
+          "flag": null,
+          "po": 1.0,
+          "pe": 0.5,
+          "kappa": 1.0,
+          "se": 0.0,
+          "ciLow": 1.0,
+          "ciHigh": 1
+        },
+        "B": {
+          "n": 10,
+          "posA": 5,
+          "posB": 5,
+          "flags": [],
+          "flag": null,
+          "po": 1.0,
+          "pe": 0.5,
+          "kappa": 1.0,
+          "se": 0.0,
+          "ciLow": 1.0,
+          "ciHigh": 1
+        },
+        "C": {
+          "n": 10,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "OTHER": {
+          "n": 10,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "__INVALID__": {
+          "n": 10,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        }
+      },
+      "macroKappa": 1.0,
+      "confusion": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "no variation",
+      "a": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "b": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "n": 5,
+      "overall": {
+        "po": 1.0,
+        "pe": 1.0,
+        "kappa": null,
+        "se": null,
+        "ciLow": null,
+        "ciHigh": null
+      },
+      "perCode": {
+        "A": {
+          "n": 5,
+          "posA": 5,
+          "posB": 5,
+          "flags": [],
+          "flag": null,
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "B": {
+          "n": 5,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "C": {
+          "n": 5,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "OTHER": {
+          "n": 5,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "__INVALID__": {
+          "n": 5,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        }
+      },
+      "macroKappa": null,
+      "confusion": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "zero gold support and never predicted",
+      "a": [
+        "A",
+        "C",
+        "C",
+        "OTHER"
+      ],
+      "b": [
+        "A",
+        "B",
+        "B",
+        "OTHER"
+      ],
+      "n": 4,
+      "overall": {
+        "po": 0.5,
+        "pe": 0.125,
+        "kappa": 0.4285714285714286,
+        "se": 0.2857142857142857,
+        "ciLow": -0.13142857142857134,
+        "ciHigh": 0.9885714285714285
+      },
+      "perCode": {
+        "A": {
+          "n": 4,
+          "posA": 1,
+          "posB": 1,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 1.0,
+          "pe": 0.625,
+          "kappa": 1.0,
+          "se": 0.0,
+          "ciLow": 1.0,
+          "ciHigh": 1
+        },
+        "B": {
+          "n": 4,
+          "posA": 0,
+          "posB": 2,
+          "flags": [
+            "never_predicted",
+            "unstable"
+          ],
+          "flag": "never_predicted",
+          "po": 0.5,
+          "pe": 0.5,
+          "kappa": 0.0,
+          "se": 0.5,
+          "ciLow": -0.98,
+          "ciHigh": 0.98
+        },
+        "C": {
+          "n": 4,
+          "posA": 2,
+          "posB": 0,
+          "flags": [
+            "no_gold_instances",
+            "unstable"
+          ],
+          "flag": "no_gold_instances",
+          "po": 0.5,
+          "pe": 0.5,
+          "kappa": 0.0,
+          "se": 0.5,
+          "ciLow": -0.98,
+          "ciHigh": 0.98
+        },
+        "OTHER": {
+          "n": 4,
+          "posA": 1,
+          "posB": 1,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 1.0,
+          "pe": 0.625,
+          "kappa": 1.0,
+          "se": 0.0,
+          "ciLow": 1.0,
+          "ciHigh": 1
+        },
+        "__INVALID__": {
+          "n": 4,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        }
+      },
+      "macroKappa": null,
+      "confusion": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "small n with clipped CI",
+      "a": [
+        "A",
+        "B"
+      ],
+      "b": [
+        "A",
+        "A"
+      ],
+      "n": 2,
+      "overall": {
+        "po": 0.5,
+        "pe": 0.5,
+        "kappa": 0.0,
+        "se": 0.7071067811865476,
+        "ciLow": -1,
+        "ciHigh": 1
+      },
+      "perCode": {
+        "A": {
+          "n": 2,
+          "posA": 1,
+          "posB": 2,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 0.5,
+          "pe": 0.5,
+          "kappa": 0.0,
+          "se": 0.7071067811865476,
+          "ciLow": -1,
+          "ciHigh": 1
+        },
+        "B": {
+          "n": 2,
+          "posA": 1,
+          "posB": 0,
+          "flags": [
+            "no_gold_instances",
+            "unstable"
+          ],
+          "flag": "no_gold_instances",
+          "po": 0.5,
+          "pe": 0.5,
+          "kappa": 0.0,
+          "se": 0.7071067811865476,
+          "ciLow": -1,
+          "ciHigh": 1
+        },
+        "C": {
+          "n": 2,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "OTHER": {
+          "n": 2,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "__INVALID__": {
+          "n": 2,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        }
+      },
+      "macroKappa": null,
+      "confusion": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "systematic disagreement",
+      "a": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "b": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ],
+      "n": 4,
+      "overall": {
+        "po": 0.0,
+        "pe": 0.5,
+        "kappa": -1.0,
+        "se": 0.0,
+        "ciLow": -1,
+        "ciHigh": -1.0
+      },
+      "perCode": {
+        "A": {
+          "n": 4,
+          "posA": 2,
+          "posB": 2,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 0.0,
+          "pe": 0.5,
+          "kappa": -1.0,
+          "se": 0.0,
+          "ciLow": -1,
+          "ciHigh": -1.0
+        },
+        "B": {
+          "n": 4,
+          "posA": 2,
+          "posB": 2,
+          "flags": [
+            "unstable"
+          ],
+          "flag": "unstable",
+          "po": 0.0,
+          "pe": 0.5,
+          "kappa": -1.0,
+          "se": 0.0,
+          "ciLow": -1,
+          "ciHigh": -1.0
+        },
+        "C": {
+          "n": 4,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "OTHER": {
+          "n": 4,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "__INVALID__": {
+          "n": 4,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        }
+      },
+      "macroKappa": null,
+      "confusion": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "empty sample",
+      "a": [],
+      "b": [],
+      "n": 0,
+      "overall": {
+        "po": null,
+        "pe": null,
+        "kappa": null,
+        "se": null,
+        "ciLow": null,
+        "ciHigh": null
+      },
+      "perCode": {
+        "A": {
+          "n": 0,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": null,
+          "pe": null,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "B": {
+          "n": 0,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": null,
+          "pe": null,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "C": {
+          "n": 0,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": null,
+          "pe": null,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "OTHER": {
+          "n": 0,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": null,
+          "pe": null,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        },
+        "__INVALID__": {
+          "n": 0,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": null,
+          "pe": null,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        }
+      },
+      "macroKappa": null,
+      "confusion": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "demo-sized n=60",
+      "a": [
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "OTHER"
+      ],
+      "b": [
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "B",
+        "C",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "B",
+        "C",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "B",
+        "C",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "B",
+        "C",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "B",
+        "C",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "OTHER",
+        "A",
+        "A",
+        "B",
+        "C"
+      ],
+      "n": 60,
+      "overall": {
+        "po": 0.3,
+        "pe": 0.3,
+        "kappa": 0.0,
+        "se": 0.08451542547285167,
+        "ciLow": -0.16565023392678926,
+        "ciHigh": 0.16565023392678926
+      },
+      "perCode": {
+        "A": {
+          "n": 60,
+          "posA": 30,
+          "posB": 24,
+          "flags": [],
+          "flag": null,
+          "po": 0.5,
+          "pe": 0.5,
+          "kappa": 0.0,
+          "se": 0.12909944487358055,
+          "ciLow": -0.2530349119522179,
+          "ciHigh": 0.2530349119522179
+        },
+        "B": {
+          "n": 60,
+          "posA": 10,
+          "posB": 18,
+          "flags": [],
+          "flag": null,
+          "po": 0.6,
+          "pe": 0.6333333333333333,
+          "kappa": -0.09090909090909083,
+          "se": 0.17248787237282068,
+          "ciLow": -0.4289853207598194,
+          "ciHigh": 0.24716713894163772
+        },
+        "C": {
+          "n": 60,
+          "posA": 10,
+          "posB": 12,
+          "flags": [],
+          "flag": null,
+          "po": 0.7,
+          "pe": 0.7,
+          "kappa": 0.0,
+          "se": 0.19720265943665385,
+          "ciLow": -0.38651721249584153,
+          "ciHigh": 0.38651721249584153
+        },
+        "OTHER": {
+          "n": 60,
+          "posA": 10,
+          "posB": 6,
+          "flags": [],
+          "flag": null,
+          "po": 0.8,
+          "pe": 0.7666666666666667,
+          "kappa": 0.1428571428571429,
+          "se": 0.22131333406899528,
+          "ciLow": -0.29091699191808784,
+          "ciHigh": 0.5766312776323737
+        },
+        "__INVALID__": {
+          "n": 60,
+          "posA": 0,
+          "posB": 0,
+          "flags": [
+            "absent",
+            "unstable"
+          ],
+          "flag": "absent",
+          "po": 1.0,
+          "pe": 1.0,
+          "kappa": null,
+          "se": null,
+          "ciLow": null,
+          "ciHigh": null
+        }
+      },
+      "macroKappa": 0.012987012987013019,
+      "confusion": {
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            12,
+            10,
+            6,
+            2,
+            0
+          ],
+          [
+            4,
+            2,
+            2,
+            2,
+            0
+          ],
+          [
+            4,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            2,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

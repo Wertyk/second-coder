@@ -1,0 +1,359 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Privacy model: real survey rows, human gold labels, consents and the
+// privacy ledger live only on the device (IndexedDB). Firestore holds
+// codebook-derived and synthetic data only. Rules cannot inspect free text,
+// so every structured value is scalar or an index-validated list, and no
+// document can carry nested row or label structures. Keeping row text out
+// of the free-text fields below is enforced by the app (cloud tripwire and
+// contract tests), not by these rules.
+//
+// Ownership is path-based: {uid} must equal request.auth.uid (Firebase
+// Anonymous Auth). No document stores a uid field.
+//
+// Collection: users/{uid}/projects
+// Document ID: {pid}, 1-128 chars [A-Za-z0-9_-]
+// Fields:
+//   - name: string (required, 1-120)
+//   - createdAt: timestamp (required, == request.time on create, immutable)
+//   - updatedAt: timestamp (optional, createdAt <= updatedAt <= request.time)
+//   - headVersionId: string (optional, 1-128) or null
+//   - codeCount: int (optional, 0-10)
+//
+// Subcollection: users/{uid}/projects/{pid}/codebookVersions  (immutable)
+// Document ID: {vid}, 1-128 chars [A-Za-z0-9_-]
+// Fields:
+//   - codebookHash: string (required, 64 lowercase hex)
+//   - version: int (required, 1-10000)
+//   - codebookJson: string (required, 2-60000), canonical JSON of the codebook
+//   - specJson: string (optional, 2-24000), compiled spec as JSON
+//   - systemPrompt: string (required, 1-24000)
+//   - parentVersionId: string (optional, 1-128) or null
+//   - author: string (required, 'builder' | 'teacher')
+//   - teacherModel: string (optional, 1-128)
+//   - schemaVersion: int (required, 1-100)
+//   - syntheticMetrics: map (optional) or null, allow-listed keys only:
+//       valAccuracy, trainAccuracy, routePooledAcc, routeCoverage: number 0-1
+//       valKappa: number -1..1 or null
+//       stressValN, stressTrainN: int 0-1000
+//       weakCodes: list <= 12 of code ids
+//       routeLevels: list <= 3 of 'high' | 'medium' | 'low'
+//       stopReason: stop-reason enum
+//   - createdAt: timestamp (required, == request.time)
+//
+// Subcollection: users/{uid}/projects/{pid}/compileReports  (immutable)
+// Document ID: {rid}, 1-128 chars [A-Za-z0-9_-]
+// Fields (scalar summary; per-iteration rows live in the subcollection below,
+// because validating a list of maps exceeds the rules evaluation budget):
+//   - codebookHash: string (required, 64 lowercase hex)
+//   - teacherModel: string (required, 1-128)
+//   - deviceSource: string (required, 'on_device' | 'in_cloud' | 'mixed')
+//   - syntheticCount: int (required, 0-1000)
+//   - iterationCount: int (required, 0-10)
+//   - bestVersion: int (required, 0-10)
+//   - stopReason: string (required, stop-reason enum)
+//   - createdAt: timestamp (required, == request.time)
+//
+// Subcollection: users/{uid}/projects/{pid}/compileReports/{rid}/iterations (immutable)
+// Document ID: {n}, the iteration number '0'-'10'
+// Fields:
+//   - version: int 0-10 (required); promptVersionId: string 1-128 (required)
+//   - accepted: bool (required); valAccuracy: number 0-1 (required)
+//   - trainAccuracy: number 0-1; valKappa: number -1..1 or null
+//   - nanoCalls: int 0-10000; msPerRow: number 0-600000
+//   - onDeviceCount, inCloudCount: int 0-10000
+//   - weakCodes: list <= 12 of code ids; stopReason: stop-reason enum
+//   - createdAt: timestamp (required, == request.time)
+//
+// Subcollection: users/{uid}/projects/{pid}/syntheticSets  (immutable)
+// Document ID: {sid}, 1-128 chars [A-Za-z0-9_-]
+// Fields (metadata only; examples live in the subcollection below):
+//   - codebookHash: string (required, 64 lowercase hex)
+//   - generatorVersion: string (required, 1-64)
+//   - teacherModel: string (required, 1-128)
+//   - split: string (required, 'train' | 'val')
+//   - count: int (required, 0-300)
+//   - createdAt: timestamp (required, == request.time)
+//
+// Subcollection: users/{uid}/projects/{pid}/syntheticSets/{sid}/examples (immutable)
+// Document ID: {eid}, synthetic id starting with t, v or x
+// Fields:
+//   - text: string (required, 1-1200), fictional, model-generated
+//   - code: string (required, code id)
+//   - kind: string (required, synthetic kind enum)
+//   - split: string (required, 'train' | 'val')
+//   - confusableWith: string (optional, code id)
+//   - origin: string (required, 1-32)
+//   - createdAt: timestamp (required, == request.time)
+//
+// Notes for writers:
+//   - Subcollection docs (iterations, examples) may be written before or
+//     without their parent; that is harmless (owner-only), but deletes do not
+//     cascade, so the client deletes children before the parent.
+//   - Undefined metrics (e.g. kappa with no variation) are written as null,
+//     never NaN; NaN fails every range check.
+//
+// Code id: ^[A-Z][A-Z0-9_]{1,23}$ ('OTHER' included).
+// Stop reasons: PASSED_PREFLIGHT, TARGET, PLATEAU, MAX_ITERS, CLOUD_ERROR.
+// Everything else, including any rows, labels, gold, consents or ledger
+// path, is denied.
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function isString(value, minLen, maxLen) {
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
+    }
+
+    function isOptionalId(value) {
+      return value == null || isString(value, 1, 128);
+    }
+
+    function isIntIn(value, lo, hi) {
+      return value is int && value >= lo && value <= hi;
+    }
+
+    function isNumberIn(value, lo, hi) {
+      return value is number && value >= lo && value <= hi;
+    }
+
+    function isDocId(id) {
+      return id.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+
+    function isHash(value) {
+      return value is string && value.matches('^[0-9a-f]{64}$');
+    }
+
+    function isCode(value) {
+      return value is string && value.matches('^[A-Z][A-Z0-9_]{1,23}$');
+    }
+
+    function isStopReason(value) {
+      return value in ['PASSED_PREFLIGHT', 'TARGET', 'PLATEAU', 'MAX_ITERS', 'CLOUD_ERROR'];
+    }
+
+    function isCreatedNow(data) {
+      return data.createdAt == request.time;
+    }
+
+    // Lists cannot be iterated in rules: each list is size-capped and every
+    // possible index is checked explicitly (deep array inspection).
+    function codeAt(list, i) {
+      return list.size() <= i || isCode(list[i]);
+    }
+
+    function isCodeList(list) {
+      return list is list && list.size() <= 12
+        && codeAt(list, 0) && codeAt(list, 1) && codeAt(list, 2) && codeAt(list, 3)
+        && codeAt(list, 4) && codeAt(list, 5) && codeAt(list, 6) && codeAt(list, 7)
+        && codeAt(list, 8) && codeAt(list, 9) && codeAt(list, 10) && codeAt(list, 11);
+    }
+
+    function levelAt(list, i) {
+      return list.size() <= i || list[i] in ['high', 'medium', 'low'];
+    }
+
+    function isLevelList(list) {
+      return list is list && list.size() <= 3
+        && levelAt(list, 0) && levelAt(list, 1) && levelAt(list, 2);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidProject(data) {
+      let updatedAt = data.get('updatedAt', data.createdAt);
+      return hasOnlyAllowedFields(['name', 'createdAt', 'updatedAt', 'headVersionId', 'codeCount'])
+        && hasRequiredFields(['name', 'createdAt'])
+        && isString(data.name, 1, 120)
+        && data.createdAt is timestamp
+        && updatedAt is timestamp && updatedAt >= data.createdAt && updatedAt <= request.time
+        && isOptionalId(data.get('headVersionId', null))
+        && isIntIn(data.get('codeCount', 0), 0, 10);
+    }
+
+    function isValidSyntheticMetrics(m) {
+      return m == null || (
+        m is map
+        && m.keys().hasOnly([
+          'valAccuracy', 'trainAccuracy', 'routePooledAcc', 'routeCoverage', 'valKappa',
+          'stressValN', 'stressTrainN', 'weakCodes', 'routeLevels', 'stopReason'
+        ])
+        && isNumberIn(m.get('valAccuracy', 0), 0, 1)
+        && isNumberIn(m.get('trainAccuracy', 0), 0, 1)
+        && isNumberIn(m.get('routePooledAcc', 0), 0, 1)
+        && isNumberIn(m.get('routeCoverage', 0), 0, 1)
+        && (m.get('valKappa', null) == null || isNumberIn(m.valKappa, -1, 1))
+        && isIntIn(m.get('stressValN', 0), 0, 1000)
+        && isIntIn(m.get('stressTrainN', 0), 0, 1000)
+        && isCodeList(m.get('weakCodes', []))
+        && isLevelList(m.get('routeLevels', []))
+        && isStopReason(m.get('stopReason', 'TARGET'))
+      );
+    }
+
+    function isValidVersion(vid, data) {
+      return isDocId(vid)
+        && hasOnlyAllowedFields([
+          'codebookHash', 'version', 'codebookJson', 'specJson', 'systemPrompt', 'parentVersionId',
+          'author', 'teacherModel', 'schemaVersion', 'syntheticMetrics', 'createdAt'
+        ])
+        && hasRequiredFields(['codebookHash', 'version', 'codebookJson', 'systemPrompt', 'author', 'schemaVersion', 'createdAt'])
+        && isHash(data.codebookHash)
+        && isIntIn(data.version, 1, 10000)
+        && isString(data.codebookJson, 2, 60000)
+        && (!('specJson' in data) || isString(data.specJson, 2, 24000))
+        && isString(data.systemPrompt, 1, 24000)
+        && isOptionalId(data.get('parentVersionId', null))
+        && data.author in ['builder', 'teacher']
+        && (!('teacherModel' in data) || isString(data.teacherModel, 1, 128))
+        && isIntIn(data.schemaVersion, 1, 100)
+        && isValidSyntheticMetrics(data.get('syntheticMetrics', null))
+        && isCreatedNow(data);
+    }
+
+    function isValidReport(rid, data) {
+      return isDocId(rid)
+        && hasOnlyAllowedFields([
+          'codebookHash', 'teacherModel', 'deviceSource', 'syntheticCount', 'iterationCount', 'bestVersion',
+          'stopReason', 'createdAt'
+        ])
+        && hasRequiredFields([
+          'codebookHash', 'teacherModel', 'deviceSource', 'syntheticCount', 'iterationCount', 'bestVersion',
+          'stopReason', 'createdAt'
+        ])
+        && isHash(data.codebookHash)
+        && isString(data.teacherModel, 1, 128)
+        && data.deviceSource in ['on_device', 'in_cloud', 'mixed']
+        && isIntIn(data.syntheticCount, 0, 1000)
+        && isIntIn(data.iterationCount, 0, 10)
+        && isIntIn(data.bestVersion, 0, 10)
+        && isStopReason(data.stopReason)
+        && isCreatedNow(data);
+    }
+
+    function isValidIteration(n, data) {
+      return n.matches('^(10|[0-9])$')
+        && hasOnlyAllowedFields([
+          'version', 'promptVersionId', 'accepted', 'valAccuracy', 'trainAccuracy', 'valKappa',
+          'nanoCalls', 'msPerRow', 'onDeviceCount', 'inCloudCount', 'weakCodes', 'stopReason', 'createdAt'
+        ])
+        && hasRequiredFields(['version', 'promptVersionId', 'accepted', 'valAccuracy', 'createdAt'])
+        && isIntIn(data.version, 0, 10)
+        && isString(data.promptVersionId, 1, 128)
+        && data.accepted is bool
+        && isNumberIn(data.valAccuracy, 0, 1)
+        && isNumberIn(data.get('trainAccuracy', 0), 0, 1)
+        && (data.get('valKappa', null) == null || isNumberIn(data.valKappa, -1, 1))
+        && isIntIn(data.get('nanoCalls', 0), 0, 10000)
+        && isNumberIn(data.get('msPerRow', 0), 0, 600000)
+        && isIntIn(data.get('onDeviceCount', 0), 0, 10000)
+        && isIntIn(data.get('inCloudCount', 0), 0, 10000)
+        && isCodeList(data.get('weakCodes', []))
+        && isStopReason(data.get('stopReason', 'TARGET'))
+        && isCreatedNow(data);
+    }
+
+    function isValidSyntheticSet(sid, data) {
+      return isDocId(sid)
+        && hasOnlyAllowedFields(['codebookHash', 'generatorVersion', 'teacherModel', 'split', 'count', 'createdAt'])
+        && hasRequiredFields(['codebookHash', 'generatorVersion', 'teacherModel', 'split', 'count', 'createdAt'])
+        && isHash(data.codebookHash)
+        && isString(data.generatorVersion, 1, 64)
+        && isString(data.teacherModel, 1, 128)
+        && data.split in ['train', 'val']
+        && isIntIn(data.count, 0, 300)
+        && isCreatedNow(data);
+    }
+
+    function isValidExample(eid, data) {
+      return eid.matches('^[tvx][A-Za-z0-9_-]{1,40}$')
+        && hasOnlyAllowedFields(['text', 'code', 'kind', 'split', 'confusableWith', 'origin', 'createdAt'])
+        && hasRequiredFields(['text', 'code', 'kind', 'split', 'origin', 'createdAt'])
+        && isString(data.text, 1, 1200)
+        && isCode(data.code)
+        && data.kind in ['typical', 'hard_positive', 'boundary', 'vague', 'off_topic', 'no_factor', 'multi_factor']
+        && data.split in ['train', 'val']
+        && (!('confusableWith' in data) || isCode(data.confusableWith))
+        && isString(data.origin, 1, 32)
+        && isCreatedNow(data);
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{uid}/projects/{pid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && isDocId(pid)
+        && isCreatedNow(request.resource.data)
+        && isValidProject(request.resource.data);
+      // Owner updates must keep the document valid and createdAt unchanged.
+      allow update: if isOwner(uid)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && isValidProject(request.resource.data);
+
+      match /codebookVersions/{vid} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidVersion(vid, request.resource.data);
+        allow update: if false;
+      }
+
+      match /compileReports/{rid} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidReport(rid, request.resource.data);
+        allow update: if false;
+
+        match /iterations/{n} {
+          allow read, delete: if isOwner(uid);
+          allow create: if isOwner(uid) && isValidIteration(n, request.resource.data);
+          allow update: if false;
+        }
+      }
+
+      match /syntheticSets/{sid} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidSyntheticSet(sid, request.resource.data);
+        allow update: if false;
+
+        match /examples/{eid} {
+          allow read, delete: if isOwner(uid);
+          allow create: if isOwner(uid) && isValidExample(eid, request.resource.data);
+          allow update: if false;
+        }
+      }
+    }
+
+    // Default deny for every other path (rows, labels, gold, consents, ledger, ...).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Methods template and polishing > discloses author and AI reference sources, sample limitations and synthetic data 1`] = `
+{
+  "descriptive": "The dataset contained N = 240 open-ended responses. The coding protocol used an 8-code codebook (version 1, hash abcdef, language en) using Second Coder 0.1.0. A seeded random sample comprised 40 responses (16.7%, seed 42). Cohen’s κ was 0.70 (95% CI 0.50 to 0.90), indicating substantial agreement (Landis & Koch, 1977). Per-code κ ranged from 0.55 (WORKLOAD) to 0.90 (ISOLATION).",
+  "lockedDisclosures": "The reference sample was coded by an AI reference coder and accepted by the author. This measures model-to-model agreement, not human inter-rater reliability. The data are synthetic. Recorded calibration. Agreement was below κ = 0.60 for the lowest-agreement code. The reference sample contained fewer than 50 responses. A separate independently human-coded sample is needed to estimate human inter-rater reliability.",
+  "protectedTerms": [
+    "abcdef",
+    "0.1.0",
+    "Landis & Koch",
+    "WORKLOAD",
+    "ISOLATION",
+  ],
+  "text": "The dataset contained N = 240 open-ended responses. The coding protocol used an 8-code codebook (version 1, hash abcdef, language en) using Second Coder 0.1.0. A seeded random sample comprised 40 responses (16.7%, seed 42). Cohen’s κ was 0.70 (95% CI 0.50 to 0.90), indicating substantial agreement (Landis & Koch, 1977). Per-code κ ranged from 0.55 (WORKLOAD) to 0.90 (ISOLATION). The reference sample was coded by an AI reference coder and accepted by the author. This measures model-to-model agreement, not human inter-rater reliability. The data are synthetic. Recorded calibration. Agreement was below κ = 0.60 for the lowest-agreement code. The reference sample contained fewer than 50 responses. A separate independently human-coded sample is needed to estimate human inter-rater reliability.",
+}
+`;
+
+exports[`Methods template and polishing > omits absent pre-flight, reference, audit and routing clauses 1`] = `
+{
+  "descriptive": "The dataset contained N = 240 open-ended responses. The coding protocol used an 8-code codebook (version 1, hash abcdef, language en) using Second Coder 0.1.0.",
+  "lockedDisclosures": "",
+  "protectedTerms": [
+    "abcdef",
+    "0.1.0",
+  ],
+  "text": "The dataset contained N = 240 open-ended responses. The coding protocol used an 8-code codebook (version 1, hash abcdef, language en) using Second Coder 0.1.0.",
+}
+`;
+
+exports[`Methods template and polishing > reports actual pre-flight, confidence routing, adjudication and audit facts 1`] = `
+{
+  "descriptive": "The dataset contained N = 240 open-ended responses. The coding protocol used an 8-code codebook (version 1, hash abcdef, language en) using Second Coder 0.1.0. The model labeled 180 responses. Deterministic rules labeled 20 responses. The pre-flight stress test used 48 training and 48 held-out answers. Training flagged WORKLOAD at baseline and in the selected version. The targeted rewrite was rejected. The selected prompt achieved 92.0% held-out accuracy. The per-level confidence rule selected high + medium for auto-acceptance (96.0% pooled stress-set accuracy). Of the 20 disagreements, 8 were adjudicated (25.0% of resolved reference labels were changed to the model code). Cohen’s κ between the coding model and comparison model was 0.60. Cohen’s κ between the comparison model and the reference was 0.70. Of the 200 coded responses, 160 (80.0%) were auto-accepted and 40 were routed to the researcher. The researcher reviewed 10 routed responses. Cohen’s κ on auto-accepted reference rows was 0.80.",
+  "lockedDisclosures": "The inference ledger counted 180 on-device coding items, including re-asks, and none in the cloud. No coding items on cloud-capable routes had an unknown inference source. Pre-flight used synthetic answers and a cloud teacher. Pre-flight coding ran on-device. The cloud audit sent 30 consented responses to gemini-3.8-flash, and no other response text left the device. The comparison model was the cloud auditor. Cloud teacher models were configured as gemini-3.5-flash-lite, then gemini-4-hydrogen.",
+  "protectedTerms": [
+    "abcdef",
+    "0.1.0",
+    "WORKLOAD",
+  ],
+  "text": "The dataset contained N = 240 open-ended responses. The coding protocol used an 8-code codebook (version 1, hash abcdef, language en) using Second Coder 0.1.0. The model labeled 180 responses. Deterministic rules labeled 20 responses. The pre-flight stress test used 48 training and 48 held-out answers. Training flagged WORKLOAD at baseline and in the selected version. The targeted rewrite was rejected. The selected prompt achieved 92.0% held-out accuracy. The per-level confidence rule selected high + medium for auto-acceptance (96.0% pooled stress-set accuracy). Of the 20 disagreements, 8 were adjudicated (25.0% of resolved reference labels were changed to the model code). Cohen’s κ between the coding model and comparison model was 0.60. Cohen’s κ between the comparison model and the reference was 0.70. Of the 200 coded responses, 160 (80.0%) were auto-accepted and 40 were routed to the researcher. The researcher reviewed 10 routed responses. Cohen’s κ on auto-accepted reference rows was 0.80. The inference ledger counted 180 on-device coding items, including re-asks, and none in the cloud. No coding items on cloud-capable routes had an unknown inference source. Pre-flight used synthetic answers and a cloud teacher. Pre-flight coding ran on-device. The cloud audit sent 30 consented responses to gemini-3.8-flash, and no other response text left the device. The comparison model was the cloud auditor. Cloud teacher models were configured as gemini-3.5-flash-lite, then gemini-4-hydrogen.",
+}
+`;

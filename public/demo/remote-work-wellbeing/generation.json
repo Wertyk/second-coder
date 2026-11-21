@@ -1,0 +1,332 @@
+{
+  "appVersion": "0.1.0",
+  "date": "2026-11-19T23:15:17.151Z",
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "seed": 20261119,
+  "language": "en",
+  "targetRows": 240,
+  "validRows": 240,
+  "missingRows": 0,
+  "specGrid": {
+    "targetsByCode": {
+      "WORKLOAD": 45,
+      "BOUNDARIES": 40,
+      "ISOLATION": 35,
+      "MEETINGS_COMMS": 30,
+      "FLEXIBILITY": 35,
+      "HOME_SETUP": 20,
+      "CAREGIVING": 20,
+      "OTHER": 15
+    },
+    "targetsByKind": {
+      "single_factor": 165,
+      "mixed_factors": 60,
+      "vague": 5,
+      "off_topic": 5,
+      "remote_work_no_factor": 5
+    },
+    "lengths": {
+      "medium": 120,
+      "short": 72,
+      "long": 48
+    },
+    "wordRanges": {
+      "short": [
+        5,
+        15
+      ],
+      "medium": [
+        16,
+        50
+      ],
+      "long": [
+        51,
+        110
+      ]
+    },
+    "withSecondaryFactor": 60
+  },
+  "countsPerCode": {
+    "WORKLOAD": 45,
+    "BOUNDARIES": 40,
+    "ISOLATION": 35,
+    "MEETINGS_COMMS": 30,
+    "FLEXIBILITY": 35,
+    "HOME_SETUP": 20,
+    "CAREGIVING": 20,
+    "OTHER": 15
+  },
+  "countsPerKind": {
+    "single_factor": 165,
+    "mixed_factors": 60,
+    "vague": 5,
+    "off_topic": 5,
+    "remote_work_no_factor": 5
+  },
+  "exclusions": [],
+  "repairCalls": 6,
+  "hashes": {
+    "algorithm": "SHA-256",
+    "systemPrompt": "1e6a6a63ff49970d0365bb83c87c5789e66ea206bcf9e6a3fe8e3923d5d03421",
+    "promptTemplate": "8cc9b8de3369c6c90a000254370f462cd0b93393cdba0eab54e09fc5dac7d45a",
+    "codebook": "b04b32bb7d51ff895f6ea712e9d9fd0b6de7a02f7a89bfa2d9edbe09306b2e0d"
+  },
+  "chunks": [
+    {
+      "chunk": 1,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 4306.900000095367
+      },
+      "exclusions": [],
+      "initialExclusions": []
+    },
+    {
+      "chunk": 2,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 4069.4000000953674
+      },
+      "exclusions": [],
+      "initialExclusions": [
+        {
+          "specId": "s033",
+          "reason": "length"
+        }
+      ],
+      "repair": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 1442.3000001907349
+      }
+    },
+    {
+      "chunk": 3,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 4689
+      },
+      "exclusions": [],
+      "initialExclusions": []
+    },
+    {
+      "chunk": 4,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 5603
+      },
+      "exclusions": [],
+      "initialExclusions": [
+        {
+          "specId": "s072",
+          "reason": "length"
+        }
+      ],
+      "repair": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 1483
+      }
+    },
+    {
+      "chunk": 5,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 4208.200000047684
+      },
+      "exclusions": [],
+      "initialExclusions": []
+    },
+    {
+      "chunk": 6,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 3392.7000000476837
+      },
+      "exclusions": [],
+      "initialExclusions": [
+        {
+          "specId": "s119",
+          "reason": "length"
+        }
+      ],
+      "repair": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 1572.1000001430511
+      }
+    },
+    {
+      "chunk": 7,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 4150.100000143051
+      },
+      "exclusions": [],
+      "initialExclusions": []
+    },
+    {
+      "chunk": 8,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 3727.5
+      },
+      "exclusions": [],
+      "initialExclusions": [
+        {
+          "specId": "s146",
+          "reason": "length"
+        }
+      ],
+      "repair": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 1324.5999999046326
+      }
+    },
+    {
+      "chunk": 9,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 4071.899999856949
+      },
+      "exclusions": [],
+      "initialExclusions": [
+        {
+          "specId": "s175",
+          "reason": "length"
+        },
+        {
+          "specId": "s179",
+          "reason": "length"
+        }
+      ],
+      "repair": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 1616.5999999046326
+      }
+    },
+    {
+      "chunk": 10,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 3617.9000000953674
+      },
+      "exclusions": [],
+      "initialExclusions": []
+    },
+    {
+      "chunk": 11,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 4398
+      },
+      "exclusions": [],
+      "initialExclusions": [
+        {
+          "specId": "s207",
+          "reason": "length"
+        },
+        {
+          "specId": "s211",
+          "reason": "length"
+        }
+      ],
+      "repair": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 1,
+        "latencyMs": 1703.2000000476837
+      }
+    },
+    {
+      "chunk": 12,
+      "valid": 20,
+      "initial": {
+        "model": "gemini-3.5-flash-lite",
+        "models": [
+          "gemini-3.5-flash-lite"
+        ],
+        "attempts": 2,
+        "latencyMs": 57212.60000014305
+      },
+      "exclusions": [],
+      "initialExclusions": []
+    }
+  ]
+}

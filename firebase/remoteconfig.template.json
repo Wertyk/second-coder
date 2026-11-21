@@ -1,0 +1,249 @@
+{
+  "parameters": {
+    "teacher_model": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "valueType": "STRING",
+      "description": "Primary cloud teacher for prompt compilation."
+    },
+    "teacher_fallback_model": {
+      "defaultValue": {
+        "value": "gemini-4-hydrogen"
+      },
+      "valueType": "STRING",
+      "description": "Cloud teacher used when the primary fails."
+    },
+    "teacher_thinking_level": {
+      "defaultValue": {
+        "value": "medium"
+      },
+      "valueType": "STRING",
+      "description": "Thinking level for the cloud teacher."
+    },
+    "teacher_timeout_ms": {
+      "defaultValue": {
+        "value": "120000"
+      },
+      "valueType": "NUMBER",
+      "description": "Deadline for a teacher request in milliseconds."
+    },
+    "teacher_circuit_open_ms": {
+      "defaultValue": {
+        "value": "600000"
+      },
+      "valueType": "NUMBER",
+      "description": "Minimum cooldown before probing a cloud model again, in milliseconds."
+    },
+    "retry_max_attempts": {
+      "defaultValue": {
+        "value": "4"
+      },
+      "valueType": "NUMBER",
+      "description": "Maximum attempts per model for retryable cloud calls, capped at four."
+    },
+    "retry_base_delay_ms": {
+      "defaultValue": {
+        "value": "1000"
+      },
+      "valueType": "NUMBER",
+      "description": "Initial backoff in milliseconds for cloud retries."
+    },
+    "auditor_model": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "valueType": "STRING",
+      "description": "Cloud model for consented reliability audits."
+    },
+    "auditor_fallback_model": {
+      "defaultValue": {
+        "value": "gemini-4-hydrogen"
+      },
+      "valueType": "STRING",
+      "description": "Fallback cloud model for consented reliability audits."
+    },
+    "cloud_last_resort_model": {
+      "defaultValue": {
+        "value": "gemini-3.8-flash"
+      },
+      "valueType": "STRING",
+      "description": "Shared last model after the primary and fallback cloud targets."
+    },
+    "demo_cloud_model": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "valueType": "STRING",
+      "description": "Primary cloud model for coding demo rows when Nano is unavailable."
+    },
+    "writer_cloud_model": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "valueType": "STRING",
+      "description": "Primary cloud model for writing from aggregates when Nano is unavailable."
+    },
+    "demo_generator_model": {
+      "defaultValue": {
+        "value": "gemini-3.8-flash"
+      },
+      "valueType": "STRING",
+      "description": "Primary model for generating the fictional demo dataset."
+    },
+    "demo_generator_fallback_model": {
+      "defaultValue": {
+        "value": "gemini-4-hydrogen"
+      },
+      "valueType": "STRING",
+      "description": "Fallback model for demo dataset generation."
+    },
+    "compile_max_iterations": {
+      "defaultValue": {
+        "value": "3"
+      },
+      "valueType": "NUMBER",
+      "description": "Maximum iterations for the prompt compile loop."
+    },
+    "compile_patience": {
+      "defaultValue": {
+        "value": "2"
+      },
+      "valueType": "NUMBER",
+      "description": "Unimproved iterations before stopping the compile loop."
+    },
+    "compile_min_delta_items": {
+      "defaultValue": {
+        "value": "3"
+      },
+      "valueType": "NUMBER",
+      "description": "Additional correct items needed to accept a rewrite."
+    },
+    "compile_target_val_acc": {
+      "defaultValue": {
+        "value": "0.92"
+      },
+      "valueType": "NUMBER",
+      "description": "Target accuracy on synthetic validation examples."
+    },
+    "synth_per_class_per_split": {
+      "defaultValue": {
+        "value": "6"
+      },
+      "valueType": "NUMBER",
+      "description": "Synthetic examples to generate per code and split."
+    },
+    "coder_batch_size": {
+      "defaultValue": {
+        "value": "5"
+      },
+      "valueType": "NUMBER",
+      "description": "Rows per on-device coding request."
+    },
+    "nano_concurrency": {
+      "defaultValue": {
+        "value": "1"
+      },
+      "valueType": "NUMBER",
+      "description": "Maximum parallel on-device coding requests."
+    },
+    "device_system_token_budget": {
+      "defaultValue": {
+        "value": "2400"
+      },
+      "valueType": "NUMBER",
+      "description": "Token budget for the on-device system prompt."
+    },
+    "nano_token_limit": {
+      "defaultValue": {
+        "value": "9216"
+      },
+      "valueType": "NUMBER",
+      "description": "Token limit for an on-device request."
+    },
+    "max_batch_input_tokens": {
+      "defaultValue": {
+        "value": "1200"
+      },
+      "valueType": "NUMBER",
+      "description": "Token budget for row text in a coding batch."
+    },
+    "token_safety": {
+      "defaultValue": {
+        "value": "0.8"
+      },
+      "valueType": "NUMBER",
+      "description": "Fraction of the token limit usable by the batcher."
+    },
+    "chars_per_token": {
+      "defaultValue": {
+        "value": "4"
+      },
+      "valueType": "NUMBER",
+      "description": "Characters per token used for budget estimates."
+    },
+    "gold_min_n": {
+      "defaultValue": {
+        "value": "30"
+      },
+      "valueType": "NUMBER",
+      "description": "Minimum gold label count for reliability reporting."
+    },
+    "kappa_min_acceptable": {
+      "defaultValue": {
+        "value": "0.6"
+      },
+      "valueType": "NUMBER",
+      "description": "Minimum acceptable Cohen’s kappa."
+    },
+    "audit_max_sample": {
+      "defaultValue": {
+        "value": "50"
+      },
+      "valueType": "NUMBER",
+      "description": "Maximum rows in a consented audit sample."
+    },
+    "cloud_max_rpm": {
+      "defaultValue": {
+        "value": "10"
+      },
+      "valueType": "NUMBER",
+      "description": "Maximum cloud requests per minute."
+    },
+    "feature_auditor_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Enable the consented audit feature."
+    },
+    "feature_writer_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Enable the methods writing feature."
+    },
+    "feature_cloud_requires_sign_in": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Require a non-anonymous judge account for cloud features. Unconfirmed settings keep the requirement on."
+    },
+    "preflight_min_recall": {
+      "defaultValue": {
+        "value": "0.8"
+      },
+      "valueType": "NUMBER",
+      "description": "Minimum per-code recall in the pre-flight stress test."
+    },
+    "route_min_accuracy": {
+      "defaultValue": {
+        "value": "0.9"
+      },
+      "valueType": "NUMBER",
+      "description": "Minimum pooled accuracy for auto-accepting a confidence band."
+    }
+  }
+}

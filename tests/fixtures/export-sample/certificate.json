@@ -1,0 +1,658 @@
+{
+  "schema": "second-coder.certificate/v1",
+  "codes": [
+    "AA",
+    "BB",
+    "CC",
+    "DD",
+    "OTHER",
+    "__INVALID__"
+  ],
+  "ciMethod": "cohen1960",
+  "pairs": {
+    "nano~gold_independent": {
+      "a": "nano",
+      "b": "gold_independent",
+      "n": 60,
+      "overall": {
+        "po": 0.75,
+        "pe": 0.2013888888888889,
+        "kappa": 0.6869565217391305,
+        "se": 0.0699986497304282,
+        "ciLow": 0.5497591682674912,
+        "ciHigh": 0.8241538752107698,
+        "band": "substantial"
+      },
+      "perCode": {
+        "AA": {
+          "n": 60,
+          "posA": 12,
+          "posB": 12,
+          "kappa": 0.7916666666666666,
+          "flag": null
+        },
+        "BB": {
+          "n": 60,
+          "posA": 8,
+          "posB": 13,
+          "kappa": 0.4866920152091255,
+          "flag": null
+        },
+        "CC": {
+          "n": 60,
+          "posA": 15,
+          "posB": 11,
+          "kappa": 0.6097560975609757,
+          "flag": null
+        },
+        "DD": {
+          "n": 60,
+          "posA": 16,
+          "posB": 16,
+          "kappa": 0.8295454545454546,
+          "flag": null
+        },
+        "OTHER": {
+          "n": 60,
+          "posA": 7,
+          "posB": 8,
+          "kappa": 0.7715736040609136,
+          "flag": null
+        },
+        "__INVALID__": {
+          "n": 60,
+          "posA": 2,
+          "posB": 0,
+          "kappa": 0,
+          "flag": "no_gold_instances"
+        }
+      },
+      "macroKappa": 0.6978467676086272,
+      "confusion": {
+        "labels": [
+          "AA",
+          "BB",
+          "CC",
+          "DD",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            10,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            6,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "nano~gold_adjudicated": {
+      "a": "nano",
+      "b": "gold_adjudicated",
+      "n": 60,
+      "overall": {
+        "po": 0.8,
+        "pe": 0.2036111111111111,
+        "kappa": 0.7488664108824556,
+        "se": 0.06484241388836973,
+        "ciLow": 0.621775279661251,
+        "ciHigh": 0.8759575421036603,
+        "band": "substantial"
+      },
+      "perCode": {
+        "AA": {
+          "n": 60,
+          "posA": 12,
+          "posB": 12,
+          "kappa": 0.8958333333333334,
+          "flag": null
+        },
+        "BB": {
+          "n": 60,
+          "posA": 8,
+          "posB": 13,
+          "kappa": 0.6007604562737642,
+          "flag": null
+        },
+        "CC": {
+          "n": 60,
+          "posA": 15,
+          "posB": 12,
+          "kappa": 0.6666666666666665,
+          "flag": null
+        },
+        "DD": {
+          "n": 60,
+          "posA": 16,
+          "posB": 16,
+          "kappa": 0.8295454545454546,
+          "flag": null
+        },
+        "OTHER": {
+          "n": 60,
+          "posA": 7,
+          "posB": 7,
+          "kappa": 0.8382749326145553,
+          "flag": null
+        },
+        "__INVALID__": {
+          "n": 60,
+          "posA": 2,
+          "posB": 0,
+          "kappa": 0,
+          "flag": "no_gold_instances"
+        }
+      },
+      "macroKappa": 0.7662161686867547,
+      "confusion": {
+        "labels": [
+          "AA",
+          "BB",
+          "CC",
+          "DD",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            11,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            6,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "nano~auditor": {
+      "a": "nano",
+      "b": "auditor",
+      "n": 30,
+      "overall": {
+        "po": 0.6,
+        "pe": 0.17777777777777778,
+        "kappa": 0.5135135135135135,
+        "se": 0.10878168539188167,
+        "ciLow": 0.30030141014542544,
+        "ciHigh": 0.7267256168816015,
+        "band": "moderate"
+      },
+      "perCode": {
+        "AA": {
+          "n": 30,
+          "posA": 6,
+          "posB": 0,
+          "kappa": 0,
+          "flag": "no_gold_instances"
+        },
+        "BB": {
+          "n": 30,
+          "posA": 3,
+          "posB": 12,
+          "kappa": 0.2857142857142857,
+          "flag": null
+        },
+        "CC": {
+          "n": 30,
+          "posA": 7,
+          "posB": 4,
+          "kappa": 0.4525547445255475,
+          "flag": "unstable"
+        },
+        "DD": {
+          "n": 30,
+          "posA": 9,
+          "posB": 8,
+          "kappa": 0.9180327868852459,
+          "flag": null
+        },
+        "OTHER": {
+          "n": 30,
+          "posA": 4,
+          "posB": 6,
+          "kappa": 0.761904761904762,
+          "flag": null
+        },
+        "__INVALID__": {
+          "n": 30,
+          "posA": 1,
+          "posB": 0,
+          "kappa": 0,
+          "flag": "no_gold_instances"
+        }
+      },
+      "macroKappa": 0.6552172781680978,
+      "confusion": {
+        "labels": [
+          "AA",
+          "BB",
+          "CC",
+          "DD",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            0,
+            4,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "auditor~gold_independent": {
+      "a": "auditor",
+      "b": "gold_independent",
+      "n": 30,
+      "overall": {
+        "po": 0.8666666666666667,
+        "pe": 0.23555555555555555,
+        "kappa": 0.8255813953488372,
+        "se": 0.0811874421149357,
+        "ciLow": 0.6664540088035633,
+        "ciHigh": 0.9847087818941112,
+        "band": "almost perfect"
+      },
+      "perCode": {
+        "AA": {
+          "n": 30,
+          "posA": 0,
+          "posB": 4,
+          "kappa": 0,
+          "flag": "never_predicted"
+        },
+        "BB": {
+          "n": 30,
+          "posA": 12,
+          "posB": 8,
+          "kappa": 0.7058823529411765,
+          "flag": null
+        },
+        "CC": {
+          "n": 30,
+          "posA": 4,
+          "posB": 4,
+          "kappa": 1,
+          "flag": "unstable"
+        },
+        "DD": {
+          "n": 30,
+          "posA": 8,
+          "posB": 8,
+          "kappa": 1,
+          "flag": null
+        },
+        "OTHER": {
+          "n": 30,
+          "posA": 6,
+          "posB": 6,
+          "kappa": 1,
+          "flag": null
+        },
+        "__INVALID__": {
+          "n": 30,
+          "posA": 0,
+          "posB": 0,
+          "kappa": null,
+          "flag": "absent"
+        }
+      },
+      "macroKappa": 0.9019607843137255,
+      "confusion": {
+        "labels": [
+          "AA",
+          "BB",
+          "CC",
+          "DD",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "nano~gold_independent@auto": {
+      "a": "nano",
+      "b": "gold_independent",
+      "n": 43,
+      "overall": {
+        "po": 0.7906976744186046,
+        "pe": 0.21092482422931313,
+        "kappa": 0.73474982864976,
+        "se": 0.07862119654957572,
+        "ciLow": 0.5806522834125916,
+        "ciHigh": 0.8888473738869285,
+        "band": "substantial"
+      },
+      "perCode": {
+        "AA": {
+          "n": 43,
+          "posA": 9,
+          "posB": 9,
+          "kappa": 0.8594771241830066,
+          "flag": null
+        },
+        "BB": {
+          "n": 43,
+          "posA": 6,
+          "posB": 9,
+          "kappa": 0.5996275605214153,
+          "flag": null
+        },
+        "CC": {
+          "n": 43,
+          "posA": 9,
+          "posB": 7,
+          "kappa": 0.5409252669039146,
+          "flag": null
+        },
+        "DD": {
+          "n": 43,
+          "posA": 13,
+          "posB": 12,
+          "kappa": 0.8309305373525556,
+          "flag": null
+        },
+        "OTHER": {
+          "n": 43,
+          "posA": 6,
+          "posB": 6,
+          "kappa": 0.8063063063063065,
+          "flag": null
+        },
+        "__INVALID__": {
+          "n": 43,
+          "posA": 0,
+          "posB": 0,
+          "kappa": null,
+          "flag": "absent"
+        }
+      },
+      "macroKappa": 0.7274533590534398,
+      "confusion": {
+        "labels": [
+          "AA",
+          "BB",
+          "CC",
+          "DD",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "filters": {
+        "nano_routing": "auto"
+      }
+    }
+  },
+  "referenceSource": "ai_reviewed",
+  "referenceCoder": "ai_reviewed_by_author",
+  "goldSample": {
+    "n": 60,
+    "seed": 42,
+    "sizeRule": "min(N, max(60, ceil(0.15 × N)))"
+  },
+  "codebook": {
+    "hash": "d665718f8b382486622cd3563278d5d0b6e01b12f4230a921307e9453aac8509",
+    "version": 1
+  },
+  "promptVersion": 2,
+  "threshold": {
+    "levels": [
+      "high"
+    ],
+    "rule": "Longest confidence prefix (high, medium, low) with at least three held-out examples and the minimum accuracy at each level."
+  },
+  "coverage": {
+    "autoAccepted": 175,
+    "coded": 240,
+    "share": 0.7291666666666666
+  },
+  "preflight": {
+    "flaggedOnTrain": [
+      "AA",
+      "BB"
+    ],
+    "rewritten": [
+      "AA"
+    ],
+    "flaggedAtBaseline": [
+      "AA",
+      "BB"
+    ],
+    "fixedFromBaseline": [
+      "AA",
+      "BB"
+    ],
+    "flaggedInSelectedVersion": [],
+    "accepted": true,
+    "watchlist": []
+  },
+  "calibrationSource": "live",
+  "generatedAt": "2026-11-20T00:00:00.000Z",
+  "appVersion": "0.1.0"
+}

@@ -1,0 +1,39 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #192322;
+  background: #f5f7f4;
+  line-height: 1.5;
+}
+
+body { margin: 0; }
+.spike { max-width: 70rem; margin: 0 auto; padding: 2rem 1.25rem; }
+.spike h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 3rem); }
+.spike h2 { margin: 0; font-size: 1.3rem; }
+.spike h3 { margin: 0 0 0.7rem; font-size: 1.05rem; }
+.spike section { margin-top: 1.2rem; border: 1px solid #cbd7d1; border-radius: 0.75rem; background: white; padding: 1.2rem; }
+.spike p { margin: 0.45rem 0 0.85rem; }
+.spike .eyebrow { color: #376154; font-weight: 650; }
+.spike .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin: 0.85rem 0 0; }
+.spike .status { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; column-gap: 0.85rem; row-gap: 0.35rem; }
+.spike dt { font-weight: 650; }
+.spike dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.spike button, .spike input, .spike select { font: inherit; }
+.spike button { padding: 0.4rem 0.8rem; background: #f0f7f3; color: #143b2e; border: 1px solid #8ead9d; border-radius: 0.4rem; cursor: pointer; }
+.spike button:disabled { opacity: 0.55; cursor: default; }
+.spike button:enabled:hover { background: #daede2; }
+.spike input { max-width: 100%; }
+.spike label input, .spike label select { margin-inline-start: 0.35rem; }
+.spike .file-input { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.spike .hint { margin-top: 0.8rem; color: #43534f; }
+.spike .diagnostic, .spike .result { border-top: 1px solid #dbe4dd; margin-top: 0.9rem; padding-top: 0.8rem; }
+.spike pre { margin: 0.6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; background: #eef3f0; padding: 0.6rem; border-radius: 0.35rem; }
+.spike .experiments { display: grid; gap: 0.4rem; list-style: none; padding: 0; }
+.spike .experiments li { display: flex; align-items: center; gap: 0.65rem; }
+.spike .table-scroll { overflow-x: auto; }
+.spike table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.spike td, .spike th { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #e0e8e3; }
+.spike caption { text-align: left; padding: 0.3rem 0; }
+.spike details { margin: 0.6rem 0; }
+.spike .activity { position: sticky; bottom: 0; margin-top: 1rem; background: #e6f0eb; padding: 0.45rem 0.85rem; border-radius: 0.4rem; overflow-wrap: anywhere; }
+.spike .activity p { margin: 0.2rem 0; }
+.spike [role="alert"] { color: #943116; }

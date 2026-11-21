@@ -1,0 +1,726 @@
+{
+  "schema": "second-coder.synthetic/v2",
+  "seed": 20261119,
+  "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+  "items": [
+    {
+      "id": "t001",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "WORKLOAD",
+      "split": "train",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "The sheer volume of incoming customer support tickets has increased dramatically over the past quarter. Operating under strict resolution targets and urgent deadlines while managing continuous queue backlogs has contributed significantly to chronic exhaustion and daily strain.",
+      "rationale": "Explicitly attributes strain to ticket volume and tight deadlines."
+    },
+    {
+      "id": "t002",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "WORKLOAD",
+      "split": "train",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "- Daily backlog grew from 15 to 60 critical sprint items.\n- Velocity expectations doubled without team expansion.\n- Overtime logged nightly to clear unfinished functional requirements.\n- High-intensity output required across all sprint cycles.\n- No time left during standard shifts to properly test software deployments.",
+      "rationale": "Lists factors detailing severe task volume, pacing, and overtime."
+    },
+    {
+      "id": "t003",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "WORKLOAD",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "BOUNDARIES",
+      "origin": "gen",
+      "text": "The primary factor eroding my energy is the sheer volume of manuscripts assigned each month, which forces extended working hours. While receiving team emails during the evening is slightly annoying, the overwhelming quantity of copyediting work remains the main difficulty.",
+      "rationale": "Primary rule resolves to workload as the explicitly stated main issue over boundary intrusions."
+    },
+    {
+      "id": "t004",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "WORKLOAD",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "MEETINGS_COMMS",
+      "origin": "gen",
+      "text": "Unreasonable sprint quotas, not daily status syncs, remain my greatest daily stressor.",
+      "rationale": "Specifies that excessive output demands matter more than communication syncs."
+    },
+    {
+      "id": "t005",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "BOUNDARIES",
+      "split": "train",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "Electronic mail notifications incessantly intrude into my family time after business hours.",
+      "rationale": "Directly describes work communications invading family time."
+    },
+    {
+      "id": "t006",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "BOUNDARIES",
+      "split": "train",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "Laptop closed at five. Brain never leaves the desk. Slack chimes through personal dinner hours. Evening walks haunted by pending team discussions. Sunday rest nonexistent due to mental preoccupation with Monday. Complete inability to mentally vacate the corporate sphere while inhabiting private domestic quarters.",
+      "rationale": "Terse description of total inability to mentally disengage from work outside business hours."
+    },
+    {
+      "id": "t007",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "BOUNDARIES",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "Even when the actual queue is quite lite, I cant stop myself from refreshing the portal at 11pm. The work isnt too heavy honestly, it just feels impossible to propperly unplug from the company environment when relaxing at home.",
+      "rationale": "Boundaries issue takes priority as workload is explicitly noted as not heavy."
+    },
+    {
+      "id": "t008",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "BOUNDARIES",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "FLEXIBILITY",
+      "origin": "gen",
+      "text": "- Choosing my schedule is nice in theory.\n- Constant evening work notifications disrupt my home routine.\n- Never feeling truly finished with office duties at night.\n- The invasive presence of professional tasks into personal time dominates my stress.",
+      "rationale": "Boundary invasion is identified as dominating over the flexibility of choosing hours."
+    },
+    {
+      "id": "t009",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "ISOLATION",
+      "split": "train",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "Remote employment has left me profoundly isolated. I work an entire week without any casual, social camaraderie from fellow team members, producing persistent melancholy.",
+      "rationale": "Directly focuses on isolation and absence of casual social contact."
+    },
+    {
+      "id": "t010",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "ISOLATION",
+      "split": "train",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "Honestly it is just so quiet all day long here. I sit at my small desk and edit files for hours, and nobody ever drops by to ask how things are going or talk about the weekend. You do not realize how vital informal banter around the kettle really is until you go months without a single warm, human exchange with your colleagues.",
+      "rationale": "Describes the pain of working alone and lacking informal peer interaction."
+    },
+    {
+      "id": "t011",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "ISOLATION",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "MEETINGS_COMMS",
+      "origin": "gen",
+      "text": "I suppose poor messaging practices are frustrating, but mostly it seems to be the pervasive sense of detachment from colleagues that drags down my spirits. Missing casual human presence during the workday feels far more detrimental.",
+      "rationale": "Weighs communication issues against social detachment, naming detachment as far more detrimental."
+    },
+    {
+      "id": "t012",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "ISOLATION",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "- Total lack of informal social contact with team members throughout the working week.\n- Deep feeling of professional loneliness.\n- Backlog of pending development assignments.",
+      "rationale": "Isolation is listed first among equal/unclear factors under the primary rule."
+    },
+    {
+      "id": "t013",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "MEETINGS_COMMS",
+      "split": "train",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "- Endless stream of video conferences across morning and afternoon.\n- Fragmented collaboration tools where core project requirements get lost.\n- Critical design instructions shifting between five different unmonitored group channels.\n- No consolidated updates regarding client feedback, causing immense friction during deliverables.",
+      "rationale": "Bullet points exclusively describe excessive meetings and poor information exchange."
+    },
+    {
+      "id": "t014",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "MEETINGS_COMMS",
+      "split": "train",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "- Broken information flows.\n- Endless screen conferences.\n- Missing project briefings.",
+      "rationale": "Concise list depicting meeting fatigue and missing information."
+    },
+    {
+      "id": "t015",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "MEETINGS_COMMS",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "ISOLATION",
+      "origin": "gen",
+      "text": "Ambiguous specifications and uncoordinated video calls cause far more frustration than feeling lonely.",
+      "rationale": "Explicitly rates communication flaws and meeting practices worse than loneliness."
+    },
+    {
+      "id": "t016",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "MEETINGS_COMMS",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "Our endless calendar of status check-ins and completely incoherent Slack threads create the bulk of my daily headache. Sure, there are plenty of design layouts to complete, but deciphering contradictory instructions during eight separate virtual syncs is what truly destroys my peace.",
+      "rationale": "Identifies contradictory instructions and excessive syncs as the primary stressor over task amount."
+    },
+    {
+      "id": "t017",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "FLEXIBILITY",
+      "split": "train",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "Being able to tailor my daily shift around my own rhythm has been fantastic.",
+      "rationale": "Positively attributes wellbeing to schedule autonomy."
+    },
+    {
+      "id": "t018",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "FLEXIBILITY",
+      "split": "train",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "Zero commute. Total control over my environment and timetable. Blissful improvement.",
+      "rationale": "Mentions no commute and personal control of timetable affecting wellbeing."
+    },
+    {
+      "id": "t019",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "FLEXIBILITY",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "BOUNDARIES",
+      "origin": "gen",
+      "text": "Saving two hours on transit daily easily outweighs answering occasional late emails.",
+      "rationale": "Commute savings (flexibility) is explicitly weighed as outweighing late emails."
+    },
+    {
+      "id": "t020",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "FLEXIBILITY",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "Having full autonomy over my working hours has preserved my sanity despite heavy project quotas.",
+      "rationale": "States schedule autonomy was the key factor preserving sanity against project demands."
+    },
+    {
+      "id": "t021",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "HOME_SETUP",
+      "split": "train",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "My kitchen chair is killing my lower back and the spoty wifi dropouts make sharing heavy design files completely infuriating. Having a substandard physical workstation setup really degrades my comfort every single day.",
+      "rationale": "Focuses on bad physical chair and unstable internet affecting comfort."
+    },
+    {
+      "id": "t022",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "HOME_SETUP",
+      "split": "train",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "The continuous drilling outside my window and an unsupportive desk seat ruined my focus.",
+      "rationale": "Concise physical workspace and environment complaint affecting focus."
+    },
+    {
+      "id": "t023",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "HOME_SETUP",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "CAREGIVING",
+      "origin": "gen",
+      "text": "A squeaky, painful dining chair hurts my wellbeing far more than family obligations.",
+      "rationale": "Points out ergonomic chair issues as greater than family obligations."
+    },
+    {
+      "id": "t024",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "HOME_SETUP",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "Sitting on a broken task chair with a dim monitor is driving me crazy, which matters way more than the queue size, because trying to code while dealing with constant hardware flickering and neck pain just spoils everything.",
+      "rationale": "Hardware and chair discomfort are explicitly identified as mattering more than task load.",
+      "excluded": "length"
+    },
+    {
+      "id": "t025",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "CAREGIVING",
+      "split": "train",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "Providing daily physical assistance, medication management, and meal preparation for an elderly parent during standard business hours represents the most substantial demand upon my emotional reserves and professional stamina.",
+      "rationale": "Directly attributes emotional strain to caring for an elderly relative during work."
+    },
+    {
+      "id": "t026",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "CAREGIVING",
+      "split": "train",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "Who knew that playing part-time nurse and full-time companion to an ailing dependent while trying to proofread quarterly reports would be slightly exhausting? Every ten minutes requires pausing editorial reviews to assist with mobility, dispense midday prescriptions, or handle sudden personal emergencies. It completely monopolizes my mental bandwidth during office hours.",
+      "rationale": "Describes the intense interruptions and emotional toll of caring for a dependent during work."
+    },
+    {
+      "id": "t027",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "CAREGIVING",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "BOUNDARIES",
+      "origin": "gen",
+      "text": "Attending to my dependent relative throughout the afternoon creates the primary strain on my daily wellbeing, whereas work emails arriving after business hours represent only a minor inconvenience.",
+      "rationale": "Dependent care is clearly stated as primary compared to after-hours emails."
+    },
+    {
+      "id": "t028",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "CAREGIVING",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "FLEXIBILITY",
+      "origin": "gen",
+      "text": "Juggling my relative's complex daily care needs and hospital appointments right in the middle of our core working hours drains me completely, and even though choosing my working hours helps a bit, the care responsibilities remain the overwhelming factor.",
+      "rationale": "Identifies dependent care as the overwhelming factor despite schedule flexibility."
+    },
+    {
+      "id": "t029",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "OTHER",
+      "split": "train",
+      "kind": "vague",
+      "origin": "gen",
+      "text": "- General ambiance.\n- Overall emotional shifts over three months.\n- Various personal matters.\n- Unspecified everyday friction.",
+      "rationale": "Lists general concepts without indicating any specific codebook factor."
+    },
+    {
+      "id": "t030",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "OTHER",
+      "split": "train",
+      "kind": "vague",
+      "origin": "gen",
+      "text": "Things have just felt pretty off lately with life and stuff, cant pinpoint exactly why but my mood is definitely down over the past quarter without any single clear cause.",
+      "rationale": "Expresses general malaise without describing a concrete remote-work factor."
+    },
+    {
+      "id": "t031",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "OTHER",
+      "split": "train",
+      "kind": "off_topic",
+      "origin": "gen",
+      "text": "The local council changed the bus schedules in my neighborhood. The supermarket also stopped stocking my preferred brand of coffee beans. Furthermore, my apartment lease expires in autumn, which requires browsing property listings during the weekend. Weather patterns this month have brought unseasonable rainfall across the region.",
+      "rationale": "Entirely off-topic personal and civic details unrelated to remote work wellbeing."
+    },
+    {
+      "id": "t032",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "OTHER",
+      "split": "train",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "Work exists, sure, but general atmospheric vibes have felt strange lately.",
+      "rationale": "Mentions work superficially while giving a vague non-factor for wellbeing."
+    },
+    {
+      "id": "v001",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "WORKLOAD",
+      "split": "val",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "Sprint backlogs keep growing while headcount stays flat. Every week brings urgent bug fixes on top of feature deadlines, so I am constantly rushing to ship code before five. Even with kids at home, the real drain is the sheer volume of tickets assigned to me. I barely finish one release before the next pile lands, leaving no breathing room.",
+      "rationale": "Clear description of high ticket volume and tight deadlines as the main drain."
+    },
+    {
+      "id": "v002",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "WORKLOAD",
+      "split": "val",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "Nothing says relaxing quite like watching the queue climb faster than I can type. My keyboard is basically smoking by noon, and the inbox never seems to shrink.",
+      "rationale": "Indirectly describes overwhelming task volume and pace without using label words."
+    },
+    {
+      "id": "v003",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "WORKLOAD",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "BOUNDARIES",
+      "origin": "gen",
+      "text": "Mostly the endless ticket volume, though late-night pings from housemates' schedules don't help.",
+      "rationale": "Mentions boundaries, but ticket volume is explicitly stated as the main factor."
+    },
+    {
+      "id": "v004",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "WORKLOAD",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "MEETINGS_COMMS",
+      "origin": "gen",
+      "text": "Endless spreadsheets to crunch, plus a few pointless status updates thrown in.",
+      "rationale": "Workload is mentioned first and emphasized as endless over minor status updates."
+    },
+    {
+      "id": "v005",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "BOUNDARIES",
+      "split": "val",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "My wellbeing has been most affected by the blurring of professional and personal time. Colleagues frequently send non-urgent requests in the evening, making it difficult to mentally disengage after hours.",
+      "rationale": "Clearly describes after-hours requests and difficulty disengaging from work."
+    },
+    {
+      "id": "v006",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "BOUNDARIES",
+      "split": "val",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "Lovely how my laptop follows me to the sofa every single night.",
+      "rationale": "Indirectly describes work intruding into personal evening time."
+    },
+    {
+      "id": "v007",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "BOUNDARIES",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "cant ever log off properly, even when the sprint isnt that heavy.",
+      "rationale": "Mentions workload, but inability to log off is the stated issue."
+    },
+    {
+      "id": "v008",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "BOUNDARIES",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "FLEXIBILITY",
+      "origin": "gen",
+      "text": "Sure, I can theoretically work whenever I want, which apparently means my team expects replies at ten p.m. That constant intrusion into my evenings is what actually wears me down.",
+      "rationale": "Mentions flexibility, but evening intrusion is stated as the actual wear."
+    },
+    {
+      "id": "v009",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "ISOLATION",
+      "split": "val",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "- Zero casual chats - Missing team camaraderie - Feeling completely disconnected from coworkers.",
+      "rationale": "Directly lists missing chats, camaraderie, and feeling disconnected."
+    },
+    {
+      "id": "v010",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "ISOLATION",
+      "split": "val",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "honestly its just quiet all day. i make coffee and realize i havent spoken out loud to another adult in forty-eight hours, which gets kinda heavy.",
+      "rationale": "Indirectly describes loneliness and lack of social contact without label words."
+    },
+    {
+      "id": "v011",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "ISOLATION",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "MEETINGS_COMMS",
+      "origin": "gen",
+      "text": "Well, we have plenty of video calls and emails, so I know what's happening, I suppose, but none of that replaces just sitting near people and having a laugh, and that loneliness has really gotten to me lately.",
+      "rationale": "Mentions calls and emails, but loneliness is stated as the main impact."
+    },
+    {
+      "id": "v012",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "ISOLATION",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "Probably the lack of social contact, even though the daily tasks are manageable.",
+      "rationale": "Mentions workload as manageable; lack of social contact is the primary factor."
+    },
+    {
+      "id": "v013",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "MEETINGS_COMMS",
+      "split": "val",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "Back-to-back video calls eat up my entire afternoon. Worse, key project specs get changed in side chats without anyone updating the shared doc, so I waste hours redoing reports.",
+      "rationale": "Clearly describes excessive video calls and poor information exchange."
+    },
+    {
+      "id": "v014",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "MEETINGS_COMMS",
+      "split": "val",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "I think it might be the constant screen-to-screen syncs and the way important context seems to vanish between threads, leaving me guessing what was actually decided.",
+      "rationale": "Indirectly describes frequent meetings and lost communication context."
+    },
+    {
+      "id": "v015",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "MEETINGS_COMMS",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "ISOLATION",
+      "origin": "gen",
+      "text": "While working from home can occasionally feel somewhat solitary, the primary factor affecting my wellbeing has been the structure of our internal communications. Daily stand-ups frequently overrun, and critical policy updates are scattered across multiple channels without clear summaries. Having to constantly search for accurate information before responding to customers creates unnecessary stress throughout the shift.",
+      "rationale": "Mentions feeling solitary, but internal communications are explicitly stated as primary."
+    },
+    {
+      "id": "v016",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "MEETINGS_COMMS",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "Too many pointless status calls; the actual editing load is fine.",
+      "rationale": "Mentions workload as fine; excessive status calls are the stated problem."
+    },
+    {
+      "id": "v017",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "FLEXIBILITY",
+      "split": "val",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "Having full autonomy over my daily schedule has significantly improved my overall wellbeing.",
+      "rationale": "Clearly states schedule autonomy as the main factor."
+    },
+    {
+      "id": "v018",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "FLEXIBILITY",
+      "split": "val",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "- No more crowded morning trains - Extra hour of sleep daily - Able to run midday errands - Choosing my own peak focus hours.",
+      "rationale": "Indirectly describes no commute and schedule control without using label words."
+    },
+    {
+      "id": "v019",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "FLEXIBILITY",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "BOUNDARIES",
+      "origin": "gen",
+      "text": "lovin the freedom to set my hours, even if i sometimes work late.",
+      "rationale": "Mentions working late, but schedule freedom is the main stated effect."
+    },
+    {
+      "id": "v020",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "FLEXIBILITY",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "- Biggest positive: total control over when I start and finish my day - No wasted hours sitting in traffic - Ability to take a midday gym break - Even though quarterly planning brings heavy project volume, being able to structure my own hours around my energy levels has been the single biggest boost to my wellbeing.",
+      "rationale": "Mentions heavy project volume, but schedule control is the biggest boost."
+    },
+    {
+      "id": "v021",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "HOME_SETUP",
+      "split": "val",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "I suppose the biggest issue for me has been my physical workspace. Sharing a flat means I'm working from a small corner of my bedroom on a rather uncomfortable dining chair. My lower back aches most afternoons, and the Wi-Fi drops whenever someone else streams video. It's not terrible, I guess, but those daily physical discomforts really add up over three months.",
+      "rationale": "Clearly describes poor chair, cramped space, and Wi-Fi issues."
+    },
+    {
+      "id": "v022",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "HOME_SETUP",
+      "split": "val",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "It's probably just my neck stiffening up from staring down at a tiny screen on a wobbly table all day, plus the glare from the window.",
+      "rationale": "Indirectly describes poor ergonomic equipment and workspace conditions."
+    },
+    {
+      "id": "v023",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "HOME_SETUP",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "CAREGIVING",
+      "origin": "gen",
+      "text": "My partner's occasional reminders to walk the dog are fine, really; it's the cheap plastic chair turning my spine into a pretzel that's actually ruining my week.",
+      "rationale": "Mentions pet care, but the uncomfortable chair is the stated problem."
+    },
+    {
+      "id": "v024",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "HOME_SETUP",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "So the thing is, we have had a lot of quarterly reports due lately, which keeps me busy, sure, but honestly what's really been driving me crazy is my desk setup. My monitor is way too low, the housemates are loud in the kitchen right behind me, and my internet keeps buffering during calls, so I just end up with a massive headache every single day.",
+      "rationale": "Mentions workload, but poor desk setup, noise, and internet are primary."
+    },
+    {
+      "id": "v025",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "CAREGIVING",
+      "split": "val",
+      "kind": "typical",
+      "origin": "gen",
+      "text": "Looking after my elderly mother during the workday has been the main strain. Even with a partner helping in the evenings, I am constantly stepping away from my desk to prepare her meals or manage medication. Juggling those interruptions with team responsibilities leaves me exhausted by the end of each week.",
+      "rationale": "Clearly describes daytime eldercare interruptions as the main strain."
+    },
+    {
+      "id": "v026",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "CAREGIVING",
+      "split": "val",
+      "kind": "hard_positive",
+      "origin": "gen",
+      "text": "Well, I've been popping over to my dad's place next door every couple of hours to check on him and help him around the house, and trying to squeeze my actual design work in between those visits has just been exhausting.",
+      "rationale": "Indirectly describes caregiving interruptions without using label words."
+    },
+    {
+      "id": "v027",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "CAREGIVING",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "BOUNDARIES",
+      "origin": "gen",
+      "text": "Although I occasionally find myself checking work emails outside of standard hours, the most significant impact on my wellbeing stems from my daytime caregiving duties. I am responsible for assisting an aging parent with daily appointments and household needs, which requires frequent interruptions during my core working hours and makes sustained concentration quite challenging.",
+      "rationale": "Mentions after-hours emails, but daytime caregiving is explicitly stated as most significant."
+    },
+    {
+      "id": "v028",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "CAREGIVING",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "FLEXIBILITY",
+      "origin": "gen",
+      "text": "Flexible hours help a bit, but caring for my young nephew during the day is what drains me most.",
+      "rationale": "Mentions flexibility, but daytime childcare is stated as the main drain."
+    },
+    {
+      "id": "v029",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "OTHER",
+      "split": "val",
+      "kind": "vague",
+      "origin": "gen",
+      "text": "tbh its just been a weird few months overall. nothing specific i can really point to, just a general feeling of being kinda off lately. some days are fine and other days i just feel blah about everything, you know how it goes when things just feel a bit meh for a while.",
+      "rationale": "Too vague to code; no concrete factor is identified."
+    },
+    {
+      "id": "v030",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "OTHER",
+      "split": "val",
+      "kind": "vague",
+      "origin": "gen",
+      "text": "- General ups and downs - Hard to pin down one thing - Just the usual everyday stuff - Nothing major stands out.",
+      "rationale": "Too vague; lists only general feelings with no specific factor."
+    },
+    {
+      "id": "v031",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "OTHER",
+      "split": "val",
+      "kind": "off_topic",
+      "origin": "gen",
+      "text": "The local transit authority raised bus fares again this month. Commuting costs for my housemates are getting ridiculous.",
+      "rationale": "Off-topic; discusses local bus fares for housemates rather than remote work wellbeing."
+    },
+    {
+      "id": "v032",
+      "codebookHash": "fd5b16d0064d0598b328b710d88b5163a080a336d74c53d83e8917ece196e1d7",
+      "code": "OTHER",
+      "split": "val",
+      "kind": "boundary",
+      "confusableWith": "WORKLOAD",
+      "origin": "gen",
+      "text": "Over the past quarter, my wellbeing has remained largely stable. While I have been assigned several standard software development tasks, the volume is entirely manageable and has not caused any undue stress or fatigue. Overall, I have no particular complaints or notable factors affecting my day-to-day experience while working from home.",
+      "rationale": "Mentions workload topic, but explicitly states it is manageable with no effect."
+    }
+  ],
+  "teacherCalls": {
+    "train": {
+      "model": "gemini-3.8-flash",
+      "models": [
+        "gemini-3.8-flash"
+      ],
+      "attempts": 4,
+      "latencyMs": 121935.30000019073,
+      "totalLatencyMs": 659869.8000001907
+    },
+    "val": {
+      "model": "gemini-4-hydrogen",
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "attempts": 1,
+      "latencyMs": 31009.39999985695,
+      "totalLatencyMs": 31009.5
+    }
+  },
+  "splitStatus": {
+    "train": {
+      "valid": 31,
+      "total": 32,
+      "missing": 0,
+      "usable": true,
+      "excludedByReason": {
+        "length": 1,
+        "duplicate": 0,
+        "leak": 0,
+        "suspect_label": 0
+      },
+      "repairAttempted": true
+    },
+    "val": {
+      "valid": 32,
+      "total": 32,
+      "missing": 0,
+      "usable": true,
+      "excludedByReason": {
+        "length": 0,
+        "duplicate": 0,
+        "leak": 0,
+        "suspect_label": 0
+      },
+      "repairAttempted": false
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# Privacy
+
+Imported survey text is coded in Chrome by Gemini Nano. The importer brands it `SensitiveText`, the runtime policy restricts its inference route, and the dispatcher fails closed if English text availability or the on-device source check fails. The Firebase model’s cloud base URL is a reserved `.invalid` address. The optional cloud audit requires a separate explicit release for each exact-text sample. [Brands](../src/domain/privacy/brands.ts) · [Routing policy](../src/domain/privacy/routingPolicy.ts) · [SDK fallback finding](../README.md#sdk-fallback-finding)
+
+## Data classes and cloud recipients
+
+| Class | Includes | What Google receives by feature |
+| --- | --- | --- |
+| REAL | Imported response text, including rows in a blind gold sample | No response payload from local coding, review, reliability, or pre-flight. Nano inference runs through the on-device SDK route. |
+| DEMO | Published fictional survey rows | The cloud stand-in can receive fictional rows, batch IDs and the active compiled codebook prompt when Nano is unavailable. A demo audit requires consent and is recorded as DEMO in the ledger. |
+| SYNTHETIC | Generated pre-flight stress answers and examples used to teach the prompt | The cloud teacher gets the codebook and stress specifications in separate generation requests. The rewrite teacher gets training examples and errors plus the previous-attempt rejection bit from validation. On-device pre-flight keeps inference local. The labeled cloud stand-in may receive synthetic stress rows if selected. Firestore can store synthetic examples and synthetic-only metrics. |
+| CODEBOOK | User-defined codes, instructions, definitions and examples | Cloud teacher generation and rewrite receive relevant codebook content. Cloud-capable coding and audit receive the codebook prompt and schema. Firestore can store codebook and prompt versions. Use codebook material approved for cloud processing. |
+| AGGREGATE | Descriptive Methods text derived from counts, settings and reliability | Opting into **Generate draft** allows the writer to send that description if Nano is unavailable. Locked disclosures are appended locally and the exact template is generated locally. |
+| REAL_CONSENTED | Exact imported rows released after an audit preview and explicit consent | The cloud auditor gets the approved response text and IDs, the audit instructions, codebook and response schema. The release scopes the payload to this audit request. |
+
+Hosting serves the app and fictional demo files. Firebase Auth starts an anonymous session and exchanges account identity and session tokens. When a judge signs in, the email and password go to Firebase Auth through its SDK. The app clears the form on submission, holds no password in application storage, and keeps it out of the ledger, diagnostics, and errors. Diagnostics shows a masked email hint. **Sign out** ends the judge session and starts an anonymous session. App Check runs reCAPTCHA Enterprise and exchanges its attestation for session or limited-use tokens. Remote Config uses Firebase installation identifiers and client configuration metadata to fetch settings. Those services receive operational request metadata, such as IP addresses, independently of model prompts. [Firebase privacy information](https://firebase.google.com/support/privacy)
+
+Judge sign-in protects the shared quota for cloud pre-flight, fictional cloud coding, consented audit, and Methods drafts. Nano coding, recorded calibration, certificates, exports, and exact Methods are available to guests. AI Logic does not check Firebase Auth. App Check provides service-side attestation, and audit still requires per-request consent. [Cloud access policy](ARCHITECTURE.md#judge-sign-in-protects-the-shared-quota)
+
+Firestore stores pre-flight artifacts under the authenticated owner’s path. Imported responses, gold labels, coding results, audit results and the inference ledger stay in IndexedDB. The app has no telemetry collection for those records. [Writer](../src/infrastructure/firebase/firestore/preflightStores.ts) · [Rules](../firebase/firestore.rules)
+
+## Cloud tripwire
+
+The shared guard applies NFKC normalization, lowercases and collapses whitespace. It blocks a contiguous verbatim span of at least 48 normalized characters and eight whole words. If the row is too short for both thresholds, it matches the entire normalized row. For rows shorter than 24 normalized characters, the full field must equal the row.
+
+For inference, the final check runs after network, permit, checkpoint and device-queue waits. It checks the user and system prompts and all string values in the exact serialized response schema, including descriptions and titles. Property names are skipped. Exemptions apply only at declared enum fields and only to validated codebook code IDs matching `^[A-Z][A-Z0-9_]{1,23}$`, registered request row, sample or example IDs, and the fixed confidence values. An audit release exempts only matching approved rows in the scoped payload. Its system prompt, codebook and regular schema fields retain the full check, and matching text in another REAL project can still block it.
+
+The dispatcher holds the shared `real-data` lock from the final check through SDK invocation and releases it before awaiting the response. REAL import holds that lock exclusively during its write transaction. Both use `run`. Cross-tab coordination requires browser Web Locks, available in all supported Chrome versions. Without the API, `run` coordinates within a single tab. The coding run and other operations that use `tryRun` fail closed when Web Locks are unavailable. Firestore text fields and decoded JSON strings pass the same matcher in the document writer. [Matcher](../src/domain/privacy/cloudText.ts) · [Schema fields](../src/infrastructure/ai/schemaPrivacy.ts) · [Dispatcher](../src/infrastructure/ai/invoke.ts) · [Web Locks adapter](../src/infrastructure/browser/webLocks.ts)
+
+## User controls
+
+- **Consent.** The audit preview lists exactly which responses would be sent before enabling confirmation. Skipping the audit leaves imported responses on the guarded route. App deletion does not recall a request already sent to Google. [Audit use case](../src/application/usecases/requestAudit.ts)
+- **Ledger.** Each model prompt starts with a pending metadata record. A transport retry increments its attempts and a new prompt gets a separate record. The ledger omits prompt, response and raw error text. The header counts cloud-capable dispatches conservatively when source is unknown and excludes hybrid calls observed on-device. The consented audit counter includes both data classes. The real-row counter tracks unconsented REAL dispatches, and the fictional cloud coding counter tracks DEMO coding dispatches. [Ledger accounting](../src/domain/ledger/ledger.ts)
+- **Deletion and exports.** **Delete project** erases local project data, keeps ledger metadata by default and offers options to remove the ledger and queue Firestore copy deletion. Check sync status to confirm cloud removal. Label exports omit text by default. Opt into including it only when the export destination is approved. [Deletion](../src/application/usecases/deleteProject.ts) · [Exports](../src/application/usecases/exportResults.ts)
+
+## Threat model and limits
+
+The guardrails cover app routing errors, the SDK’s missing-API fallback, accidental verbatim copying into cloud fields, and REAL imports concurrent with cloud inference. Typed routes, availability checks, the invalid cloud sink and verified inference source are the primary controls for imported text. The tripwire adds defense in depth. It can miss paraphrases, transformed data and short overlaps, and it can block coincidentally shared wording.
+
+Browser extensions, compromised browser code or devices, manual copying and exported files are outside those controls. Browser storage depends on the profile and its access controls. Apply study-specific consent, retention and codebook policies before processing participant data. [Manual QA and zero-egress procedure](MANUAL_QA.md)

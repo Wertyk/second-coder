@@ -1,0 +1,47 @@
+import type { InferenceDiagnostics } from "./ports/diagnostics";
+import type { ExportedPreflight } from "../domain/compile/report";
+import type { RecordedPreflightStore } from "./ports/results";
+import type { exportResults } from "./usecases/exportResults";
+import type { generateMethods } from "./usecases/generateMethods";
+import type { deleteProject } from "./usecases/deleteProject";
+import type { reliability } from "./usecases/reliability";
+import type { requestAudit } from "./usecases/requestAudit";
+import type { JudgeAuthPort } from "./ports/auth";
+import type { CloudAccess } from "./ports/cloudAccess";
+import type { CloudSyncDiagnostics } from "./ports/cloudSync";
+import type { ConfigPort } from "./ports/config";
+import type { compileCodebook } from "./usecases/compileCodebook";
+import type { createAppRuntime } from "./usecases/appRuntime";
+import type { ConnectivityPort, FileSinkPort } from "./ports/browser";
+import type { editCodebook } from "./usecases/editCodebook";
+import type { getLedgerSummary } from "./usecases/getLedgerSummary";
+import type { importDataset } from "./usecases/importDataset";
+import type { listProjects } from "./usecases/listProjects";
+import type { loadDemoDataset } from "./usecases/loadDemoDataset";
+import type { runCodingJob } from "./usecases/runCodingJob";
+import type { prepareDeviceModel } from "./usecases/prepareDeviceModel";
+
+export interface AppServices {
+  config: ConfigPort;
+  diagnostics?: InferenceDiagnostics;
+  auth: JudgeAuthPort;
+  cloudAccess: CloudAccess;
+  runtime: ReturnType<typeof createAppRuntime>;
+  connectivity: ConnectivityPort;
+  fileSink: FileSinkPort;
+  datasets: ReturnType<typeof importDataset>;
+  demo: ReturnType<typeof loadDemoDataset>;
+  projects: ReturnType<typeof listProjects>;
+  deleteProject: ReturnType<typeof deleteProject>;
+  codebook: ReturnType<typeof editCodebook>;
+  preflight: ReturnType<typeof compileCodebook>;
+  coding: ReturnType<typeof runCodingJob>;
+  nano: ReturnType<typeof prepareDeviceModel>;
+  cloudSync: CloudSyncDiagnostics;
+  reliability: ReturnType<typeof reliability>;
+  requestAudit: ReturnType<typeof requestAudit>;
+  ledger: ReturnType<typeof getLedgerSummary>;
+  results: ReturnType<typeof exportResults>;
+  methods: ReturnType<typeof generateMethods>;
+  recordedPreflight: RecordedPreflightStore & { load(): Promise<ExportedPreflight | null> };
+}

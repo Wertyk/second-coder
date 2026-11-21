@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --color-background: #0b1210;
+  --color-foreground: #eaf3ef;
+  --color-sidebar: #0e1714;
+  --color-card: #101a17;
+  --color-card-foreground: #eaf3ef;
+  --color-surface: #0f1916;
+  --color-muted: #131f1b;
+  --color-muted-foreground: #a9bdb5;
+  --color-tertiary: #8fa59c;
+  --color-border: #22332d;
+  --color-hairline: #1e2b26;
+  --color-input: #627b70;
+  --color-primary: #6ee7c0;
+  --color-primary-foreground: #0b1210;
+  --color-secondary: #16302a;
+  --color-secondary-foreground: #eaf3ef;
+  --color-accent: #16302a;
+  --color-accent-foreground: #eaf3ef;
+  --color-ring: #6ee7c0;
+  --color-device: #6ee7c0;
+  --color-device-surface: #12261f;
+  --color-device-border: #2c5246;
+  --color-cloud: #a9b8ff;
+  --color-cloud-foreground: #c6d0ff;
+  --color-cloud-surface: #10142a;
+  --color-cloud-border: #3a4378;
+  --color-synthetic: #f5b95c;
+  --color-synthetic-foreground: #f5c77e;
+  --color-synthetic-surface: #1a150c;
+  --color-synthetic-ground: #15120b;
+  --color-synthetic-border: #5a4724;
+  --color-danger: #ffb08a;
+  --color-danger-surface: #2e1a12;
+  --color-danger-border: #724737;
+  --color-destructive: #ffb08a;
+  --color-backdrop: #050907;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  *, ::before, ::after { border-color: var(--color-border); }
+  body { @apply bg-background font-sans text-foreground; overflow-wrap: anywhere; }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; }
+  button:not(:disabled), select:not(:disabled) { cursor: pointer; }
+  input[type="checkbox"], progress { accent-color: var(--color-primary); }
+  meter { appearance: none; }
+  meter::-webkit-meter-bar { background: var(--color-muted); border-color: var(--color-border); }
+  meter::-webkit-meter-optimum-value { background: var(--color-device); }
+  kbd { @apply inline-grid min-w-6 place-items-center rounded border border-input bg-muted px-1 font-mono text-xs; }
+}
+
+@layer components {
+  .workspace { @apply grid min-h-dvh grid-cols-[minmax(0,1fr)] lg:grid-cols-[16.25rem_minmax(0,1fr)]; }
+  .workspace-sidebar { @apply flex min-w-0 flex-col gap-6 border-b border-hairline bg-sidebar px-4 py-6 lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:overflow-y-auto lg:border-r lg:border-b-0; }
+  .workspace-dialog { @apply m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-[36rem] overflow-auto rounded-2xl border border-border bg-card p-5 text-foreground shadow-xl backdrop:bg-backdrop/85 sm:p-6; }
+  .workspace-header { @apply relative flex flex-wrap items-center justify-between gap-4 border-b border-hairline bg-surface px-4 py-4 sm:px-8; }
+  .workspace-content { @apply mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-9 lg:px-10; }
+  .side-step { @apply relative min-w-0 rounded-xl border border-transparent pb-2; }
+  .side-step:has(.side-link[aria-current="page"]), .side-step:hover { @apply border-device-border bg-secondary; }
+  .side-link { @apply flex min-w-0 items-center gap-2.5 rounded-xl px-2.5 pt-2 pb-0.5 text-sm font-medium text-muted-foreground; }
+  .side-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .side-link[aria-current="page"] { @apply text-foreground; }
+  .side-link:focus-visible { outline: none; }
+  .side-link:focus-visible::after { outline: 2px solid var(--color-ring); outline-offset: -2px; }
+  .side-step-note { @apply relative -mt-0.5 block pl-11 pr-2 text-xs text-tertiary; pointer-events: none; }
+  .step-marker { @apply grid size-6 shrink-0 place-items-center rounded-md border border-border bg-muted font-mono text-xs text-tertiary; }
+  .side-link[aria-current="page"] .step-marker, .step-marker[data-done] { @apply border-device-border bg-device-surface text-device; }
+  .page-heading { @apply flex flex-wrap items-end justify-between gap-4 pb-2; }
+  .page-heading h1 { @apply mt-2 text-sm font-semibold text-muted-foreground; }
+  .step-eyebrow { @apply font-mono text-xs font-semibold tracking-[.12em] text-device; }
+  .page-tagline { @apply mt-2 max-w-[21ch] font-display font-bold tracking-[-.04em] text-foreground; font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.06; }
+  .page-lead { @apply mt-4 max-w-[65ch] text-sm leading-relaxed text-muted-foreground sm:text-base; }
+  .metric-value { @apply font-display text-4xl leading-none font-bold tracking-tight tabular-nums; }
+  .upload-zone { @apply space-y-3 rounded-xl border border-dashed border-input bg-surface px-3 py-8 text-center; }
+  .file-picker { @apply max-w-full rounded-md text-xs text-muted-foreground file:mr-2 file:cursor-pointer file:rounded-md file:border file:border-input file:bg-muted file:px-3 file:py-2 file:text-sm file:font-semibold file:text-foreground; }
+  .field { @apply grid min-w-0 gap-1.5 text-sm font-medium; }
+  .field > select { @apply min-h-9 w-full rounded-md border border-input bg-surface px-2 text-sm; }
+  .table-wrap { @apply max-w-full min-w-0 overflow-x-auto rounded-xl border border-border; }
+  .data-table { @apply w-full border-collapse text-left text-sm; }
+  .data-table th { @apply whitespace-nowrap bg-muted font-semibold; }
+  .data-table th, .data-table td { @apply border-b border-border px-3 py-2.5 align-top; }
+  .data-table tr:last-child td, .data-table tbody tr:last-child th { @apply border-b-0; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-card focus:p-2; }
+  .instrument-card { @apply border-border bg-card text-card-foreground; }
+  .device-panel { @apply border-device-border bg-device-surface text-device; }
+  .cloud-panel { @apply border-cloud-border bg-cloud-surface text-cloud-foreground; }
+  .synthetic-panel { @apply border-synthetic-border bg-synthetic-surface text-synthetic-foreground; }
+  .danger-panel { @apply border-danger-border bg-danger-surface text-danger; }
+}

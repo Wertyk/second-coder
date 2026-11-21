@@ -1,0 +1,2052 @@
+{
+  "id": "7d093c38-8ad4-47d5-96c5-ce93179ee1bd",
+  "projectId": "f2ad212f-919e-460d-a489-d4b03145c13e",
+  "codebookId": "f2ad212f-919e-460d-a489-d4b03145c13e:v1",
+  "codebookHash": "b04b32bb7d51ff895f6ea712e9d9fd0b6de7a02f7a89bfa2d9edbe09306b2e0d",
+  "createdAt": 1795172716425,
+  "stopReason": "TARGET",
+  "threshold": {
+    "levels": [
+      "high"
+    ],
+    "pooledAcc": 0.9545454545454546,
+    "coverage": 0.88
+  },
+  "iterations": [
+    {
+      "train": {
+        "n": 50,
+        "correct": 45,
+        "accuracy": 0.9,
+        "invalid": 0,
+        "kappa": 0.8856881572930956,
+        "macroF1": 0.8953962703962705,
+        "labels": [
+          "WORKLOAD",
+          "BOUNDARIES",
+          "ISOLATION",
+          "MEETINGS_COMMS",
+          "FLEXIBILITY",
+          "HOME_SETUP",
+          "CAREGIVING",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusions": [
+          {
+            "gold": "FLEXIBILITY",
+            "pred": "BOUNDARIES",
+            "count": 2
+          },
+          {
+            "gold": "BOUNDARIES",
+            "pred": "WORKLOAD",
+            "count": 1
+          },
+          {
+            "gold": "BOUNDARIES",
+            "pred": "FLEXIBILITY",
+            "count": 1
+          },
+          {
+            "gold": "CAREGIVING",
+            "pred": "OTHER",
+            "count": 1
+          }
+        ],
+        "perCode": {
+          "WORKLOAD": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          },
+          "BOUNDARIES": {
+            "p": 0.6666666666666666,
+            "r": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 6,
+            "kappa": 0.6212121212121215,
+            "flag": null,
+            "unstable": false
+          },
+          "ISOLATION": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 6,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "MEETINGS_COMMS": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 6,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "FLEXIBILITY": {
+            "p": 0.8,
+            "r": 0.6666666666666666,
+            "f1": 0.7272727272727273,
+            "support": 6,
+            "kappa": 0.6938775510204078,
+            "flag": null,
+            "unstable": false
+          },
+          "HOME_SETUP": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 7,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "CAREGIVING": {
+            "p": 1,
+            "r": 0.8571428571428571,
+            "f1": 0.9230769230769231,
+            "support": 7,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          },
+          "OTHER": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          }
+        },
+        "byKind": {
+          "typical": {
+            "n": 7,
+            "correct": 7,
+            "acc": 1
+          },
+          "hard_positive": {
+            "n": 7,
+            "correct": 7,
+            "acc": 1
+          },
+          "boundary": {
+            "n": 28,
+            "correct": 23,
+            "acc": 0.8214285714285714
+          },
+          "vague": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "off_topic": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "no_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "multi_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          }
+        },
+        "calibration": {
+          "high": {
+            "n": 41,
+            "correct": 39,
+            "acc": 0.9512195121951219
+          },
+          "medium": {
+            "n": 8,
+            "correct": 5,
+            "acc": 0.625
+          },
+          "low": {
+            "n": 1,
+            "correct": 1,
+            "acc": 1
+          }
+        }
+      },
+      "val": {
+        "n": 50,
+        "correct": 44,
+        "accuracy": 0.88,
+        "invalid": 0,
+        "kappa": 0.8627630375114363,
+        "macroF1": 0.8769813519813521,
+        "labels": [
+          "WORKLOAD",
+          "BOUNDARIES",
+          "ISOLATION",
+          "MEETINGS_COMMS",
+          "FLEXIBILITY",
+          "HOME_SETUP",
+          "CAREGIVING",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusions": [
+          {
+            "gold": "BOUNDARIES",
+            "pred": "WORKLOAD",
+            "count": 1
+          },
+          {
+            "gold": "BOUNDARIES",
+            "pred": "HOME_SETUP",
+            "count": 1
+          },
+          {
+            "gold": "MEETINGS_COMMS",
+            "pred": "WORKLOAD",
+            "count": 1
+          },
+          {
+            "gold": "MEETINGS_COMMS",
+            "pred": "ISOLATION",
+            "count": 1
+          },
+          {
+            "gold": "FLEXIBILITY",
+            "pred": "BOUNDARIES",
+            "count": 1
+          },
+          {
+            "gold": "CAREGIVING",
+            "pred": "WORKLOAD",
+            "count": 1
+          }
+        ],
+        "perCode": {
+          "WORKLOAD": {
+            "p": 0.6666666666666666,
+            "r": 1,
+            "f1": 0.8,
+            "support": 6,
+            "kappa": 0.7663551401869158,
+            "flag": null,
+            "unstable": false
+          },
+          "BOUNDARIES": {
+            "p": 0.8,
+            "r": 0.6666666666666666,
+            "f1": 0.7272727272727273,
+            "support": 6,
+            "kappa": 0.6938775510204078,
+            "flag": null,
+            "unstable": false
+          },
+          "ISOLATION": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          },
+          "MEETINGS_COMMS": {
+            "p": 1,
+            "r": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 6,
+            "kappa": 0.7787610619469024,
+            "flag": null,
+            "unstable": false
+          },
+          "FLEXIBILITY": {
+            "p": 1,
+            "r": 0.8571428571428571,
+            "f1": 0.9230769230769231,
+            "support": 7,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          },
+          "HOME_SETUP": {
+            "p": 0.875,
+            "r": 1,
+            "f1": 0.9333333333333333,
+            "support": 7,
+            "kappa": 0.9216300940438871,
+            "flag": null,
+            "unstable": false
+          },
+          "CAREGIVING": {
+            "p": 1,
+            "r": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6,
+            "kappa": 0.8979591836734693,
+            "flag": null,
+            "unstable": false
+          },
+          "OTHER": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 6,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          }
+        },
+        "byKind": {
+          "typical": {
+            "n": 7,
+            "correct": 7,
+            "acc": 1
+          },
+          "hard_positive": {
+            "n": 7,
+            "correct": 5,
+            "acc": 0.7142857142857143
+          },
+          "boundary": {
+            "n": 28,
+            "correct": 25,
+            "acc": 0.8928571428571429
+          },
+          "vague": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "off_topic": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "no_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "multi_factor": {
+            "n": 2,
+            "correct": 1,
+            "acc": 0.5
+          }
+        },
+        "calibration": {
+          "high": {
+            "n": 39,
+            "correct": 35,
+            "acc": 0.8974358974358975
+          },
+          "medium": {
+            "n": 7,
+            "correct": 5,
+            "acc": 0.7142857142857143
+          },
+          "low": {
+            "n": 4,
+            "correct": 4,
+            "acc": 1
+          }
+        }
+      },
+      "weak": [
+        {
+          "code": "BOUNDARIES",
+          "reasons": [
+            "Train recall 66.7% below 80%"
+          ]
+        },
+        {
+          "code": "FLEXIBILITY",
+          "reasons": [
+            "Train recall 66.7% below 80%",
+            "2 confused with BOUNDARIES"
+          ]
+        }
+      ],
+      "accepted": true,
+      "msPerRow": 800.87,
+      "nanoCalls": 22,
+      "onDeviceCount": 100,
+      "inCloudCount": 0,
+      "ignoredChanges": [],
+      "prompt": {
+        "spec": {
+          "codes": [
+            {
+              "id": "WORKLOAD",
+              "definition": "The volume, intensity or pace of the work itself affects wellbeing.",
+              "includeCues": [
+                "Too many tasks or tight deadlines",
+                "Extra hours to finish the work"
+              ],
+              "excludeCues": [
+                "The main problem is being expected to stay reachable after hours → use BOUNDARIES"
+              ]
+            },
+            {
+              "id": "BOUNDARIES",
+              "definition": "Work intrudes on personal time or space and makes it hard to switch off.",
+              "includeCues": [
+                "After-hours messages",
+                "Difficulty mentally leaving work"
+              ],
+              "excludeCues": [
+                "Hours are long chiefly because of the amount of work → use WORKLOAD",
+                "The main benefit is choosing when to work → use FLEXIBILITY"
+              ]
+            },
+            {
+              "id": "ISOLATION",
+              "definition": "Feeling lonely, disconnected or socially unsupported because of remote work.",
+              "includeCues": [
+                "Missing informal chats",
+                "Lack of companionship"
+              ],
+              "excludeCues": [
+                "The main impact comes from unclear information or meeting practices → use MEETINGS_COMMS"
+              ]
+            },
+            {
+              "id": "MEETINGS_COMMS",
+              "definition": "Meeting practices or the exchange of work information affect wellbeing.",
+              "includeCues": [
+                "Back-to-back video calls",
+                "Unclear instructions or missing updates"
+              ],
+              "excludeCues": [
+                "The main impact is loneliness or missing personal contact → use ISOLATION"
+              ]
+            },
+            {
+              "id": "FLEXIBILITY",
+              "definition": "Control over when or where to work, or time regained from commuting, affects wellbeing.",
+              "includeCues": [
+                "Schedule autonomy",
+                "No commute",
+                "Freedom to work in different locations"
+              ],
+              "excludeCues": [
+                "The issue is that work spills into time off → use BOUNDARIES"
+              ]
+            },
+            {
+              "id": "HOME_SETUP",
+              "definition": "The physical home workspace or equipment affects comfort or concentration.",
+              "includeCues": [
+                "Poor chair or cramped desk",
+                "Noise, internet connection or equipment"
+              ],
+              "excludeCues": [
+                "The main interruption comes from responsibility for another person's care → use CAREGIVING"
+              ]
+            },
+            {
+              "id": "CAREGIVING",
+              "definition": "Looking after a child, older relative or other dependent during work hours affects wellbeing.",
+              "includeCues": [
+                "Juggling childcare with meetings",
+                "Interruptions to provide care"
+              ],
+              "excludeCues": [
+                "The main issue is an always-on work schedule unrelated to care → use BOUNDARIES",
+                "The main benefit is control of hours, with care mentioned only in passing → use FLEXIBILITY"
+              ]
+            },
+            {
+              "id": "OTHER",
+              "definition": "No listed factor, off-topic, empty, or too vague to code.",
+              "includeCues": [],
+              "excludeCues": []
+            }
+          ],
+          "rules": [],
+          "changeNotes": "",
+          "fewShotIds": [
+            "cb-WORKLOAD-1",
+            "cb-BOUNDARIES-1",
+            "cb-ISOLATION-1",
+            "cb-MEETINGS_COMMS-1",
+            "cb-FLEXIBILITY-1",
+            "cb-HOME_SETUP-1",
+            "cb-CAREGIVING-1"
+          ]
+        },
+        "trimmed": [],
+        "systemPrompt": "You code answers to the survey question: \"What has most affected your wellbeing while working remotely in the past 3 months?\".\nGive each answer exactly ONE code from the list. If multiple codes fit, apply the primary rule.\nUse OTHER for off-topic answers, answers naming no codeable factor, and answers too vague to classify.\n\nCODES\nWORKLOAD: The volume, intensity or pace of the work itself affects wellbeing.\n  Yes: Too many tasks or tight deadlines; Extra hours to finish the work\n  No: The main problem is being expected to stay reachable after hours → use BOUNDARIES\nBOUNDARIES: Work intrudes on personal time or space and makes it hard to switch off.\n  Yes: After-hours messages; Difficulty mentally leaving work\n  No: Hours are long chiefly because of the amount of work → use WORKLOAD; The main benefit is choosing when to work → use FLEXIBILITY\nISOLATION: Feeling lonely, disconnected or socially unsupported because of remote work.\n  Yes: Missing informal chats; Lack of companionship\n  No: The main impact comes from unclear information or meeting practices → use MEETINGS_COMMS\nMEETINGS_COMMS: Meeting practices or the exchange of work information affect wellbeing.\n  Yes: Back-to-back video calls; Unclear instructions or missing updates\n  No: The main impact is loneliness or missing personal contact → use ISOLATION\nFLEXIBILITY: Control over when or where to work, or time regained from commuting, affects wellbeing.\n  Yes: Schedule autonomy; No commute; Freedom to work in different locations\n  No: The issue is that work spills into time off → use BOUNDARIES\nHOME_SETUP: The physical home workspace or equipment affects comfort or concentration.\n  Yes: Poor chair or cramped desk; Noise, internet connection or equipment\n  No: The main interruption comes from responsibility for another person's care → use CAREGIVING\nCAREGIVING: Looking after a child, older relative or other dependent during work hours affects wellbeing.\n  Yes: Juggling childcare with meetings; Interruptions to provide care\n  No: The main issue is an always-on work schedule unrelated to care → use BOUNDARIES; The main benefit is control of hours, with care mentioned only in passing → use FLEXIBILITY\nOTHER: No listed factor, off-topic, empty, or too vague to code.\n\nRULES (apply in order)\n1. Choose the largest stated effect on wellbeing. If equal or unclear, code the first factor mentioned.\n\nEXAMPLES\n\"There are more tickets than we can close, so I spend every week rushing.\" -> WORKLOAD\n\"I find myself checking work messages during dinner, even on quiet weeks.\" -> BOUNDARIES\n\"Days can go by without a friendly conversation with anyone from the team.\" -> ISOLATION\n\"Decisions happen in calls I'm missing and I have to chase down what changed.\" -> MEETINGS_COMMS\n\"Without the morning commute I can take a walk and start the day calmer.\" -> FLEXIBILITY\n\"Working off the kitchen stool leaves my back aching by midday.\" -> HOME_SETUP\n\"I spend much of my lunch helping my father and struggle to find a break.\" -> CAREGIVING\n\nOUTPUT\nFor each answer a1..aN: evidence = up to 8 words copied exactly from the answer; code; confidence:\nhigh = clearly one code, medium = two codes plausible, low = guessing.",
+        "systemTokensEst": 918,
+        "id": "7d093c38-8ad4-47d5-96c5-ce93179ee1bd-v0",
+        "version": 0,
+        "author": "builder"
+      }
+    },
+    {
+      "train": {
+        "n": 47,
+        "correct": 44,
+        "accuracy": 0.9361702127659575,
+        "invalid": 0,
+        "kappa": 0.926791277258567,
+        "macroF1": 0.9308608058608059,
+        "labels": [
+          "WORKLOAD",
+          "BOUNDARIES",
+          "ISOLATION",
+          "MEETINGS_COMMS",
+          "FLEXIBILITY",
+          "HOME_SETUP",
+          "CAREGIVING",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusions": [
+          {
+            "gold": "MEETINGS_COMMS",
+            "pred": "ISOLATION",
+            "count": 2
+          },
+          {
+            "gold": "MEETINGS_COMMS",
+            "pred": "OTHER",
+            "count": 1
+          }
+        ],
+        "perCode": {
+          "WORKLOAD": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 6,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "BOUNDARIES": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 4,
+            "kappa": 1,
+            "flag": null,
+            "unstable": true
+          },
+          "ISOLATION": {
+            "p": 0.75,
+            "r": 1,
+            "f1": 0.8571428571428571,
+            "support": 6,
+            "kappa": 0.8327402135231319,
+            "flag": null,
+            "unstable": false
+          },
+          "MEETINGS_COMMS": {
+            "p": 1,
+            "r": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 6,
+            "kappa": 0.6356589147286824,
+            "flag": null,
+            "unstable": false
+          },
+          "FLEXIBILITY": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 5,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "HOME_SETUP": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 7,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "CAREGIVING": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 7,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "OTHER": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9108159392789372,
+            "flag": null,
+            "unstable": false
+          }
+        },
+        "byKind": {
+          "typical": {
+            "n": 7,
+            "correct": 7,
+            "acc": 1
+          },
+          "hard_positive": {
+            "n": 7,
+            "correct": 6,
+            "acc": 0.8571428571428571
+          },
+          "boundary": {
+            "n": 25,
+            "correct": 23,
+            "acc": 0.92
+          },
+          "vague": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "off_topic": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "no_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "multi_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          }
+        },
+        "calibration": {
+          "high": {
+            "n": 39,
+            "correct": 37,
+            "acc": 0.9487179487179487
+          },
+          "medium": {
+            "n": 3,
+            "correct": 3,
+            "acc": 1
+          },
+          "low": {
+            "n": 5,
+            "correct": 4,
+            "acc": 0.8
+          }
+        }
+      },
+      "val": {
+        "n": 50,
+        "correct": 45,
+        "accuracy": 0.9,
+        "invalid": 0,
+        "kappa": 0.8855311355311357,
+        "macroF1": 0.8955419580419581,
+        "labels": [
+          "WORKLOAD",
+          "BOUNDARIES",
+          "ISOLATION",
+          "MEETINGS_COMMS",
+          "FLEXIBILITY",
+          "HOME_SETUP",
+          "CAREGIVING",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusions": [
+          {
+            "gold": "BOUNDARIES",
+            "pred": "FLEXIBILITY",
+            "count": 1
+          },
+          {
+            "gold": "BOUNDARIES",
+            "pred": "HOME_SETUP",
+            "count": 1
+          },
+          {
+            "gold": "ISOLATION",
+            "pred": "OTHER",
+            "count": 1
+          },
+          {
+            "gold": "MEETINGS_COMMS",
+            "pred": "ISOLATION",
+            "count": 1
+          },
+          {
+            "gold": "CAREGIVING",
+            "pred": "WORKLOAD",
+            "count": 1
+          }
+        ],
+        "perCode": {
+          "WORKLOAD": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          },
+          "BOUNDARIES": {
+            "p": 1,
+            "r": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 6,
+            "kappa": 0.7787610619469024,
+            "flag": null,
+            "unstable": false
+          },
+          "ISOLATION": {
+            "p": 0.8333333333333334,
+            "r": 0.8333333333333334,
+            "f1": 0.8333333333333334,
+            "support": 6,
+            "kappa": 0.8106060606060604,
+            "flag": null,
+            "unstable": false
+          },
+          "MEETINGS_COMMS": {
+            "p": 1,
+            "r": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6,
+            "kappa": 0.8979591836734693,
+            "flag": null,
+            "unstable": false
+          },
+          "FLEXIBILITY": {
+            "p": 0.875,
+            "r": 1,
+            "f1": 0.9333333333333333,
+            "support": 7,
+            "kappa": 0.9216300940438871,
+            "flag": null,
+            "unstable": false
+          },
+          "HOME_SETUP": {
+            "p": 0.875,
+            "r": 1,
+            "f1": 0.9333333333333333,
+            "support": 7,
+            "kappa": 0.9216300940438871,
+            "flag": null,
+            "unstable": false
+          },
+          "CAREGIVING": {
+            "p": 1,
+            "r": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6,
+            "kappa": 0.8979591836734693,
+            "flag": null,
+            "unstable": false
+          },
+          "OTHER": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          }
+        },
+        "byKind": {
+          "typical": {
+            "n": 7,
+            "correct": 6,
+            "acc": 0.8571428571428571
+          },
+          "hard_positive": {
+            "n": 7,
+            "correct": 6,
+            "acc": 0.8571428571428571
+          },
+          "boundary": {
+            "n": 28,
+            "correct": 25,
+            "acc": 0.8928571428571429
+          },
+          "vague": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "off_topic": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "no_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "multi_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          }
+        },
+        "calibration": {
+          "high": {
+            "n": 46,
+            "correct": 41,
+            "acc": 0.8913043478260869
+          },
+          "medium": {
+            "n": 1,
+            "correct": 1,
+            "acc": 1
+          },
+          "low": {
+            "n": 3,
+            "correct": 3,
+            "acc": 1
+          }
+        }
+      },
+      "weak": [
+        {
+          "code": "MEETINGS_COMMS",
+          "reasons": [
+            "Train recall 50.0% below 80%",
+            "2 confused with ISOLATION"
+          ]
+        }
+      ],
+      "accepted": false,
+      "msPerRow": 756.0824742268042,
+      "nanoCalls": 22,
+      "onDeviceCount": 97,
+      "inCloudCount": 0,
+      "ignoredChanges": [],
+      "prompt": {
+        "spec": {
+          "codes": [
+            {
+              "id": "WORKLOAD",
+              "definition": "The volume, intensity or pace of the work itself affects wellbeing.",
+              "includeCues": [
+                "Too many tasks or tight deadlines",
+                "Extra hours to finish the work"
+              ],
+              "excludeCues": [
+                "The main problem is being expected to stay reachable after hours → use BOUNDARIES"
+              ]
+            },
+            {
+              "id": "BOUNDARIES",
+              "definition": "Work intrudes on personal time or space, or difficulty mentally disconnecting and stopping work offline makes it hard to switch off.",
+              "includeCues": [
+                "After-hours messages or checking notifications late",
+                "Difficulty mentally leaving work or inability to stop working",
+                "Poor offline habits or blurred personal time even when workload or schedule freedom is mentioned",
+                "Work intruding into evenings, meals, or personal space"
+              ],
+              "excludeCues": [
+                "Hours are long chiefly because the volume of tasks forces extra time → use WORKLOAD",
+                "The main effect is schedule control or no commute, with only minor or occasional spillover → use FLEXIBILITY"
+              ]
+            },
+            {
+              "id": "ISOLATION",
+              "definition": "Feeling lonely, disconnected or socially unsupported because of remote work.",
+              "includeCues": [
+                "Missing informal chats",
+                "Lack of companionship"
+              ],
+              "excludeCues": [
+                "The main impact comes from unclear information or meeting practices → use MEETINGS_COMMS"
+              ]
+            },
+            {
+              "id": "MEETINGS_COMMS",
+              "definition": "Meeting practices or the exchange of work information affect wellbeing.",
+              "includeCues": [
+                "Back-to-back video calls",
+                "Unclear instructions or missing updates"
+              ],
+              "excludeCues": [
+                "The main impact is loneliness or missing personal contact → use ISOLATION"
+              ]
+            },
+            {
+              "id": "FLEXIBILITY",
+              "definition": "Control over when or where to work, or time regained from eliminating the commute, is the primary factor affecting wellbeing.",
+              "includeCues": [
+                "Schedule autonomy or crafting own hours",
+                "No commute or time regained from not commuting",
+                "Freedom to work in different locations",
+                "Schedule freedom or saved commute time framed as the main benefit despite minor spillover"
+              ],
+              "excludeCues": [
+                "The main impact is inability to disconnect, poor offline habits, or work regularly spilling into time off → use BOUNDARIES"
+              ]
+            },
+            {
+              "id": "HOME_SETUP",
+              "definition": "The physical home workspace or equipment affects comfort or concentration.",
+              "includeCues": [
+                "Poor chair or cramped desk",
+                "Noise, internet connection or equipment"
+              ],
+              "excludeCues": [
+                "The main interruption comes from responsibility for another person's care → use CAREGIVING"
+              ]
+            },
+            {
+              "id": "CAREGIVING",
+              "definition": "Looking after a child, older relative or other dependent during work hours affects wellbeing.",
+              "includeCues": [
+                "Juggling childcare with meetings",
+                "Interruptions to provide care"
+              ],
+              "excludeCues": [
+                "The main issue is an always-on work schedule unrelated to care → use BOUNDARIES",
+                "The main benefit is control of hours, with care mentioned only in passing → use FLEXIBILITY"
+              ]
+            },
+            {
+              "id": "OTHER",
+              "definition": "No listed factor, off-topic, empty, or too vague to code.",
+              "includeCues": [],
+              "excludeCues": []
+            }
+          ],
+          "rules": [
+            "When both FLEXIBILITY and BOUNDARIES appear, code the factor emphasized as the largest or primary effect on wellbeing rather than a minor or occasional caveat.",
+            "If a response praises schedule autonomy or no commute as the main point and only mentions occasional or slight evening spillover as a concession, choose FLEXIBILITY.",
+            "If a response acknowledges schedule freedom or high workload as secondary while emphasizing difficulty stopping work, checking messages, or poor offline habits as the main issue, choose BOUNDARIES.",
+            "Distinguish BOUNDARIES from WORKLOAD by checking whether the core issue is the inability to stop working or disconnect rather than the sheer volume of tasks requiring extra hours."
+          ],
+          "fewShotIds": [
+            "cb-WORKLOAD-1",
+            "t009",
+            "cb-ISOLATION-1",
+            "cb-MEETINGS_COMMS-1",
+            "t012",
+            "cb-HOME_SETUP-1",
+            "cb-CAREGIVING-1",
+            "cb-FLEXIBILITY-1",
+            "t027"
+          ],
+          "changeNotes": "Refined BOUNDARIES and FLEXIBILITY definitions and cues to emphasize the primary stated impact on wellbeing over secondary concessions or caveats. Added 4 disambiguation rules explicitly referencing BOUNDARIES and FLEXIBILITY to handle mixed responses involving minor evening spillover versus primary commute or schedule benefits, as well as inability to stop working despite high workload. Updated weak-code few-shots to include boundary cases t009, t012 (BOUNDARIES) and t027 alongside cb-FLEXIBILITY-1 (FLEXIBILITY)."
+        },
+        "trimmed": [],
+        "systemPrompt": "You code answers to the survey question: \"What has most affected your wellbeing while working remotely in the past 3 months?\".\nGive each answer exactly ONE code from the list. If multiple codes fit, apply the primary rule.\nUse OTHER for off-topic answers, answers naming no codeable factor, and answers too vague to classify.\n\nCODES\nWORKLOAD: The volume, intensity or pace of the work itself affects wellbeing.\n  Yes: Too many tasks or tight deadlines; Extra hours to finish the work\n  No: The main problem is being expected to stay reachable after hours → use BOUNDARIES\nBOUNDARIES: Work intrudes on personal time or space, or difficulty mentally disconnecting and stopping work offline makes it hard to switch off.\n  Yes: After-hours messages or checking notifications late; Difficulty mentally leaving work or inability to stop working; Poor offline habits or blurred personal time even when workload or schedule freedom is mentioned; Work intruding into evenings, meals, or personal space\n  No: Hours are long chiefly because the volume of tasks forces extra time → use WORKLOAD; The main effect is schedule control or no commute, with only minor or occasional spillover → use FLEXIBILITY\nISOLATION: Feeling lonely, disconnected or socially unsupported because of remote work.\n  Yes: Missing informal chats; Lack of companionship\n  No: The main impact comes from unclear information or meeting practices → use MEETINGS_COMMS\nMEETINGS_COMMS: Meeting practices or the exchange of work information affect wellbeing.\n  Yes: Back-to-back video calls; Unclear instructions or missing updates\n  No: The main impact is loneliness or missing personal contact → use ISOLATION\nFLEXIBILITY: Control over when or where to work, or time regained from eliminating the commute, is the primary factor affecting wellbeing.\n  Yes: Schedule autonomy or crafting own hours; No commute or time regained from not commuting; Freedom to work in different locations; Schedule freedom or saved commute time framed as the main benefit despite minor spillover\n  No: The main impact is inability to disconnect, poor offline habits, or work regularly spilling into time off → use BOUNDARIES\nHOME_SETUP: The physical home workspace or equipment affects comfort or concentration.\n  Yes: Poor chair or cramped desk; Noise, internet connection or equipment\n  No: The main interruption comes from responsibility for another person's care → use CAREGIVING\nCAREGIVING: Looking after a child, older relative or other dependent during work hours affects wellbeing.\n  Yes: Juggling childcare with meetings; Interruptions to provide care\n  No: The main issue is an always-on work schedule unrelated to care → use BOUNDARIES; The main benefit is control of hours, with care mentioned only in passing → use FLEXIBILITY\nOTHER: No listed factor, off-topic, empty, or too vague to code.\n\nRULES (apply in order)\n1. Choose the largest stated effect on wellbeing. If equal or unclear, code the first factor mentioned.\n2. When both FLEXIBILITY and BOUNDARIES appear, code the factor emphasized as the largest or primary effect on wellbeing rather than a minor or occasional caveat.\n3. If a response praises schedule autonomy or no commute as the main point and only mentions occasional or slight evening spillover as a concession, choose FLEXIBILITY.\n4. If a response acknowledges schedule freedom or high workload as secondary while emphasizing difficulty stopping work, checking messages, or poor offline habits as the main issue, choose BOUNDARIES.\n5. Distinguish BOUNDARIES from WORKLOAD by checking whether the core issue is the inability to stop working or disconnect rather than the sheer volume of tasks requiring extra hours.\n\nEXAMPLES\n\"There are more tickets than we can close, so I spend every week rushing.\" -> WORKLOAD\n\"cant stop working late evn though loads big\" -> BOUNDARIES\n\"Days can go by without a friendly conversation with anyone from the team.\" -> ISOLATION\n\"Decisions happen in calls I'm missing and I have to chase down what changed.\" -> MEETINGS_COMMS\n\"Great schedule freedom, terrible offline habits.\" -> BOUNDARIES\n\"Working off the kitchen stool leaves my back aching by midday.\" -> HOME_SETUP\n\"I spend much of my lunch helping my father and struggle to find a break.\" -> CAREGIVING\n\"Without the morning commute I can take a walk and start the day calmer.\" -> FLEXIBILITY\n\"Eliminating the commute is truly amazing, even if work occasionally bleeds into personal evening hours later in the week.\" -> FLEXIBILITY\n\nOUTPUT\nFor each answer a1..aN: evidence = up to 8 words copied exactly from the answer; code; confidence:\nhigh = clearly one code, medium = two codes plausible, low = guessing.",
+        "systemTokensEst": 1343,
+        "id": "7d093c38-8ad4-47d5-96c5-ce93179ee1bd-v1",
+        "parentId": "7d093c38-8ad4-47d5-96c5-ce93179ee1bd-v0",
+        "version": 1,
+        "author": "teacher",
+        "teacherModel": "gemini-4-hydrogen"
+      }
+    },
+    {
+      "train": {
+        "n": 47,
+        "correct": 44,
+        "accuracy": 0.9361702127659575,
+        "invalid": 0,
+        "kappa": 0.926829268292683,
+        "macroF1": 0.9379120879120879,
+        "labels": [
+          "WORKLOAD",
+          "BOUNDARIES",
+          "ISOLATION",
+          "MEETINGS_COMMS",
+          "FLEXIBILITY",
+          "HOME_SETUP",
+          "CAREGIVING",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusions": [
+          {
+            "gold": "MEETINGS_COMMS",
+            "pred": "ISOLATION",
+            "count": 2
+          },
+          {
+            "gold": "CAREGIVING",
+            "pred": "WORKLOAD",
+            "count": 1
+          }
+        ],
+        "perCode": {
+          "WORKLOAD": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9108159392789372,
+            "flag": null,
+            "unstable": false
+          },
+          "BOUNDARIES": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 4,
+            "kappa": 1,
+            "flag": null,
+            "unstable": true
+          },
+          "ISOLATION": {
+            "p": 0.75,
+            "r": 1,
+            "f1": 0.8571428571428571,
+            "support": 6,
+            "kappa": 0.8327402135231319,
+            "flag": null,
+            "unstable": false
+          },
+          "MEETINGS_COMMS": {
+            "p": 1,
+            "r": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 6,
+            "kappa": 0.7772511848341235,
+            "flag": null,
+            "unstable": false
+          },
+          "FLEXIBILITY": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 5,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "HOME_SETUP": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 7,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "CAREGIVING": {
+            "p": 1,
+            "r": 0.8571428571428571,
+            "f1": 0.9230769230769231,
+            "support": 7,
+            "kappa": 0.9108159392789372,
+            "flag": null,
+            "unstable": false
+          },
+          "OTHER": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 6,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          }
+        },
+        "byKind": {
+          "typical": {
+            "n": 7,
+            "correct": 7,
+            "acc": 1
+          },
+          "hard_positive": {
+            "n": 7,
+            "correct": 7,
+            "acc": 1
+          },
+          "boundary": {
+            "n": 25,
+            "correct": 22,
+            "acc": 0.88
+          },
+          "vague": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "off_topic": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "no_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "multi_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          }
+        },
+        "calibration": {
+          "high": {
+            "n": 42,
+            "correct": 40,
+            "acc": 0.9523809523809523
+          },
+          "medium": {
+            "n": 3,
+            "correct": 2,
+            "acc": 0.6666666666666666
+          },
+          "low": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          }
+        }
+      },
+      "val": {
+        "n": 50,
+        "correct": 47,
+        "accuracy": 0.94,
+        "invalid": 0,
+        "kappa": 0.9313815187557182,
+        "macroF1": 0.9372086247086248,
+        "labels": [
+          "WORKLOAD",
+          "BOUNDARIES",
+          "ISOLATION",
+          "MEETINGS_COMMS",
+          "FLEXIBILITY",
+          "HOME_SETUP",
+          "CAREGIVING",
+          "OTHER",
+          "__INVALID__"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusions": [
+          {
+            "gold": "ISOLATION",
+            "pred": "OTHER",
+            "count": 1
+          },
+          {
+            "gold": "MEETINGS_COMMS",
+            "pred": "ISOLATION",
+            "count": 1
+          },
+          {
+            "gold": "CAREGIVING",
+            "pred": "BOUNDARIES",
+            "count": 1
+          }
+        ],
+        "perCode": {
+          "WORKLOAD": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 6,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "BOUNDARIES": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          },
+          "ISOLATION": {
+            "p": 0.8333333333333334,
+            "r": 0.8333333333333334,
+            "f1": 0.8333333333333334,
+            "support": 6,
+            "kappa": 0.8106060606060604,
+            "flag": null,
+            "unstable": false
+          },
+          "MEETINGS_COMMS": {
+            "p": 1,
+            "r": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6,
+            "kappa": 0.8979591836734693,
+            "flag": null,
+            "unstable": false
+          },
+          "FLEXIBILITY": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 7,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "HOME_SETUP": {
+            "p": 1,
+            "r": 1,
+            "f1": 1,
+            "support": 7,
+            "kappa": 1,
+            "flag": null,
+            "unstable": false
+          },
+          "CAREGIVING": {
+            "p": 1,
+            "r": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6,
+            "kappa": 0.8979591836734693,
+            "flag": null,
+            "unstable": false
+          },
+          "OTHER": {
+            "p": 0.8571428571428571,
+            "r": 1,
+            "f1": 0.9230769230769231,
+            "support": 6,
+            "kappa": 0.9116607773851589,
+            "flag": null,
+            "unstable": false
+          }
+        },
+        "byKind": {
+          "typical": {
+            "n": 7,
+            "correct": 6,
+            "acc": 0.8571428571428571
+          },
+          "hard_positive": {
+            "n": 7,
+            "correct": 7,
+            "acc": 1
+          },
+          "boundary": {
+            "n": 28,
+            "correct": 26,
+            "acc": 0.9285714285714286
+          },
+          "vague": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "off_topic": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "no_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          },
+          "multi_factor": {
+            "n": 2,
+            "correct": 2,
+            "acc": 1
+          }
+        },
+        "calibration": {
+          "high": {
+            "n": 44,
+            "correct": 42,
+            "acc": 0.9545454545454546
+          },
+          "medium": {
+            "n": 3,
+            "correct": 2,
+            "acc": 0.6666666666666666
+          },
+          "low": {
+            "n": 3,
+            "correct": 3,
+            "acc": 1
+          }
+        }
+      },
+      "weak": [
+        {
+          "code": "MEETINGS_COMMS",
+          "reasons": [
+            "Train recall 66.7% below 80%",
+            "2 confused with ISOLATION"
+          ]
+        }
+      ],
+      "accepted": true,
+      "msPerRow": 922.680412371134,
+      "nanoCalls": 22,
+      "onDeviceCount": 97,
+      "inCloudCount": 0,
+      "ignoredChanges": [],
+      "prompt": {
+        "spec": {
+          "codes": [
+            {
+              "id": "WORKLOAD",
+              "definition": "The volume, intensity or pace of the work itself affects wellbeing.",
+              "includeCues": [
+                "Too many tasks or tight deadlines",
+                "Extra hours to finish the work"
+              ],
+              "excludeCues": [
+                "The main problem is being expected to stay reachable after hours → use BOUNDARIES"
+              ]
+            },
+            {
+              "id": "BOUNDARIES",
+              "definition": "Work intrudes on personal time or space and makes it hard to switch off or stay offline, even when flexibility or heavy workload is also mentioned.",
+              "includeCues": [
+                "After-hours messages or checking updates at night",
+                "Difficulty mentally leaving work or stopping work late",
+                "Poor offline habits or inability to disconnect",
+                "Personal time blurred when boundary failure is the main impact"
+              ],
+              "excludeCues": [
+                "Hours are long chiefly because of task volume rather than inability to stop → use WORKLOAD",
+                "Schedule freedom or no commute is the main impact, with only minor or occasional spillover → use FLEXIBILITY"
+              ]
+            },
+            {
+              "id": "ISOLATION",
+              "definition": "Feeling lonely, disconnected or socially unsupported because of remote work.",
+              "includeCues": [
+                "Missing informal chats",
+                "Lack of companionship"
+              ],
+              "excludeCues": [
+                "The main impact comes from unclear information or meeting practices → use MEETINGS_COMMS"
+              ]
+            },
+            {
+              "id": "MEETINGS_COMMS",
+              "definition": "Meeting practices or the exchange of work information affect wellbeing.",
+              "includeCues": [
+                "Back-to-back video calls",
+                "Unclear instructions or missing updates"
+              ],
+              "excludeCues": [
+                "The main impact is loneliness or missing personal contact → use ISOLATION"
+              ]
+            },
+            {
+              "id": "FLEXIBILITY",
+              "definition": "Control over when or where to work, or time regained from commuting, is the primary or largest effect on wellbeing.",
+              "includeCues": [
+                "Schedule autonomy or choosing own hours",
+                "No commute or reclaimed travel time",
+                "Freedom to work in different locations",
+                "Commute or schedule benefit outweighs minor or occasional evening spillover"
+              ],
+              "excludeCues": [
+                "Inability to switch off or work spilling into personal time is the main impact → use BOUNDARIES"
+              ]
+            },
+            {
+              "id": "HOME_SETUP",
+              "definition": "The physical home workspace or equipment affects comfort or concentration.",
+              "includeCues": [
+                "Poor chair or cramped desk",
+                "Noise, internet connection or equipment"
+              ],
+              "excludeCues": [
+                "The main interruption comes from responsibility for another person's care → use CAREGIVING"
+              ]
+            },
+            {
+              "id": "CAREGIVING",
+              "definition": "Looking after a child, older relative or other dependent during work hours affects wellbeing.",
+              "includeCues": [
+                "Juggling childcare with meetings",
+                "Interruptions to provide care"
+              ],
+              "excludeCues": [
+                "The main issue is an always-on work schedule unrelated to care → use BOUNDARIES",
+                "The main benefit is control of hours, with care mentioned only in passing → use FLEXIBILITY"
+              ]
+            },
+            {
+              "id": "OTHER",
+              "definition": "No listed factor, off-topic, empty, or too vague to code.",
+              "includeCues": [],
+              "excludeCues": []
+            }
+          ],
+          "rules": [
+            "When both FLEXIBILITY and BOUNDARIES appear, code the one described as the largest or primary effect on wellbeing; minor or occasional evening spillover after a major commute or schedule benefit is FLEXIBILITY.",
+            "When positive schedule autonomy is contrasted with significant difficulty disconnecting or poor offline habits as the core problem, code BOUNDARIES.",
+            "For BOUNDARIES vs WORKLOAD, if the main stated issue is an inability to stop working or disconnect rather than sheer task volume, code BOUNDARIES even if a large workload is acknowledged.",
+            "Ignore concessive qualifiers such as even though, even if, or though sometimes when identifying the primary impact between FLEXIBILITY, BOUNDARIES, and other factors."
+          ],
+          "fewShotIds": [
+            "cb-WORKLOAD-1",
+            "t009",
+            "cb-ISOLATION-1",
+            "cb-MEETINGS_COMMS-1",
+            "t012",
+            "cb-HOME_SETUP-1",
+            "cb-CAREGIVING-1",
+            "cb-FLEXIBILITY-1",
+            "t027"
+          ],
+          "changeNotes": "Refined BOUNDARIES and FLEXIBILITY definitions and cues to distinguish primary wellbeing impacts from secondary or concessive mentions. Added four disambiguation rules referencing BOUNDARIES and FLEXIBILITY to handle primary-vs-minor spillover, schedule freedom vs offline habits, and inability to stop working vs workload volume. Updated weak-code few-shots to include boundary-clarifying examples (t009, t012 for BOUNDARIES; cb-FLEXIBILITY-1, t027 for FLEXIBILITY)."
+        },
+        "trimmed": [],
+        "systemPrompt": "You code answers to the survey question: \"What has most affected your wellbeing while working remotely in the past 3 months?\".\nGive each answer exactly ONE code from the list. If multiple codes fit, apply the primary rule.\nUse OTHER for off-topic answers, answers naming no codeable factor, and answers too vague to classify.\n\nCODES\nWORKLOAD: The volume, intensity or pace of the work itself affects wellbeing.\n  Yes: Too many tasks or tight deadlines; Extra hours to finish the work\n  No: The main problem is being expected to stay reachable after hours → use BOUNDARIES\nBOUNDARIES: Work intrudes on personal time or space and makes it hard to switch off or stay offline, even when flexibility or heavy workload is also mentioned.\n  Yes: After-hours messages or checking updates at night; Difficulty mentally leaving work or stopping work late; Poor offline habits or inability to disconnect; Personal time blurred when boundary failure is the main impact\n  No: Hours are long chiefly because of task volume rather than inability to stop → use WORKLOAD; Schedule freedom or no commute is the main impact, with only minor or occasional spillover → use FLEXIBILITY\nISOLATION: Feeling lonely, disconnected or socially unsupported because of remote work.\n  Yes: Missing informal chats; Lack of companionship\n  No: The main impact comes from unclear information or meeting practices → use MEETINGS_COMMS\nMEETINGS_COMMS: Meeting practices or the exchange of work information affect wellbeing.\n  Yes: Back-to-back video calls; Unclear instructions or missing updates\n  No: The main impact is loneliness or missing personal contact → use ISOLATION\nFLEXIBILITY: Control over when or where to work, or time regained from commuting, is the primary or largest effect on wellbeing.\n  Yes: Schedule autonomy or choosing own hours; No commute or reclaimed travel time; Freedom to work in different locations; Commute or schedule benefit outweighs minor or occasional evening spillover\n  No: Inability to switch off or work spilling into personal time is the main impact → use BOUNDARIES\nHOME_SETUP: The physical home workspace or equipment affects comfort or concentration.\n  Yes: Poor chair or cramped desk; Noise, internet connection or equipment\n  No: The main interruption comes from responsibility for another person's care → use CAREGIVING\nCAREGIVING: Looking after a child, older relative or other dependent during work hours affects wellbeing.\n  Yes: Juggling childcare with meetings; Interruptions to provide care\n  No: The main issue is an always-on work schedule unrelated to care → use BOUNDARIES; The main benefit is control of hours, with care mentioned only in passing → use FLEXIBILITY\nOTHER: No listed factor, off-topic, empty, or too vague to code.\n\nRULES (apply in order)\n1. Choose the largest stated effect on wellbeing. If equal or unclear, code the first factor mentioned.\n2. When both FLEXIBILITY and BOUNDARIES appear, code the one described as the largest or primary effect on wellbeing; minor or occasional evening spillover after a major commute or schedule benefit is FLEXIBILITY.\n3. When positive schedule autonomy is contrasted with significant difficulty disconnecting or poor offline habits as the core problem, code BOUNDARIES.\n4. For BOUNDARIES vs WORKLOAD, if the main stated issue is an inability to stop working or disconnect rather than sheer task volume, code BOUNDARIES even if a large workload is acknowledged.\n5. Ignore concessive qualifiers such as even though, even if, or though sometimes when identifying the primary impact between FLEXIBILITY, BOUNDARIES, and other factors.\n\nEXAMPLES\n\"There are more tickets than we can close, so I spend every week rushing.\" -> WORKLOAD\n\"cant stop working late evn though loads big\" -> BOUNDARIES\n\"Days can go by without a friendly conversation with anyone from the team.\" -> ISOLATION\n\"Decisions happen in calls I'm missing and I have to chase down what changed.\" -> MEETINGS_COMMS\n\"Great schedule freedom, terrible offline habits.\" -> BOUNDARIES\n\"Working off the kitchen stool leaves my back aching by midday.\" -> HOME_SETUP\n\"I spend much of my lunch helping my father and struggle to find a break.\" -> CAREGIVING\n\"Without the morning commute I can take a walk and start the day calmer.\" -> FLEXIBILITY\n\"Eliminating the commute is truly amazing, even if work occasionally bleeds into personal evening hours later in the week.\" -> FLEXIBILITY\n\nOUTPUT\nFor each answer a1..aN: evidence = up to 8 words copied exactly from the answer; code; confidence:\nhigh = clearly one code, medium = two codes plausible, low = guessing.",
+        "systemTokensEst": 1320,
+        "id": "7d093c38-8ad4-47d5-96c5-ce93179ee1bd-v2",
+        "parentId": "7d093c38-8ad4-47d5-96c5-ce93179ee1bd-v0",
+        "version": 2,
+        "author": "teacher",
+        "teacherModel": "gemini-4-hydrogen"
+      }
+    }
+  ],
+  "teacherModel": "gemini-4-hydrogen",
+  "syntheticCount": 100,
+  "selectedVersion": 2,
+  "validationWatchlist": [],
+  "deviceSource": "on_device",
+  "portablePrompt": true,
+  "environment": {
+    "recordedAt": "2026-11-20T12:23:16.638Z",
+    "userAgentBrand": "Google Chrome",
+    "chromeMajor": 157
+  },
+  "recording": {
+    "chromeVersion": "157.0.0.0 (stable)",
+    "onDeviceModel": "Gemini Nano via Chrome built-in AI, gemma4_component 2026.8.7.929 (manifest 1.20261018.2)",
+    "machine": "Apple M4 Pro, 24 GB unified memory, macOS",
+    "notes": "Real pre-flight on 2026-11-20 for the synthetic demo codebook v1 (b04b32bb). Teacher gemini-4-hydrogen; rewrite v1 rejected (+1 of 50), rewrite v2 accepted (val 88% to 94%); threshold high only. All stress answers were coded on-device."
+  }
+}
